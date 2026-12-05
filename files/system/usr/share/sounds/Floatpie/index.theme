@@ -1,0 +1,6 @@
+[Sound Theme]
+Name=Floatpie
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

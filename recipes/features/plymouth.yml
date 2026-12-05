@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-stage-list-v1.json
+# The boot splash.
+#
+# The theme itself is a script theme, so it needs the script splash plugin:
+# Fedora ships the plugin, not the theme, and the default `bgrt` theme draws
+# nothing but whatever image the firmware happens to provide. The theme lives in
+# files/system/usr/share/plymouth/themes/floatpie/ (shipped by system-files) and
+# /etc/plymouth/plymouthd.conf names it, which is what makes dracut's plymouth
+# module put it in the initramfs.
+#
+# The plugin is installed before the initramfs module at the end of the recipe,
+# and verify-plymouth.sh fails the build if the file that names the theme and
+# the directory that ships it ever stop agreeing.
+modules:
+  - type: dnf
+    install:
+      skip-unavailable: true
+      packages:
+        - plymouth-plugin-script
+
+  - type: script
+    scripts:
+      - verify-plymouth.sh

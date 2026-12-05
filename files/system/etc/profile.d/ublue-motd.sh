@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Borealis shows no login banner.
+# Floatpie shows no login banner.
 #
 # Aurora prints /usr/share/ublue-os/motd/template.md through `ublue-motd` (glow
 # plus envsubst) from this profile.d hook, and the fish greeting in

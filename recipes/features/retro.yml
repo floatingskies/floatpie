@@ -3,7 +3,7 @@
 # controller support that makes a couch machine a couch machine.
 #
 # There is deliberately no Steam, no Lutris, no Gamescope, no MangoHud and no
-# Gamemode here. Borealis is a retrogaming desk, not a second Bazzite: modern
+# Gamemode here. Floatpie is a retrogaming desk, not a second Bazzite: modern
 # PC games want a gaming session, a Windows translation layer and a kernel to
 # match, and Bazzite already does that better than an overlay on Aurora can.
 # What an emulator front-end actually needs is a pad that shows up, a TV that

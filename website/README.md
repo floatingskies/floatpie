@@ -1,6 +1,6 @@
-# borealis.dev (website)
+# floatpie.dev (website)
 
-The Borealis site, built the same way [Aurora's own
+The Floatpie site, built the same way [Aurora's own
 site](https://github.com/get-aurora-dev/aurora-web) is: Next.js (App Router),
 React, Tailwind CSS v4, and a static export, so the output is plain
 HTML/CSS/JS with no server component.
@@ -13,9 +13,9 @@ bun run preview  # serve out/ on :3000
 ```
 
 Content lives in the section components under `components/sections/`. Brand
-assets in `public/brand/` are downscaled from `../borealis logo.png`, and
+assets in `public/brand/` are downscaled from `../floatpie logo.png`, and
 `public/wallpapers/` from the collection in
-`../files/system/usr/share/backgrounds/Borealis/`; regenerate them with
+`../files/system/usr/share/backgrounds/Floatpie/`; regenerate them with
 ImageMagick if the artwork changes.
 
 ## GitHub Pages

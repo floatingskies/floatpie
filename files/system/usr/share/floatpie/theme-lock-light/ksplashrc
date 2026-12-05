@@ -1,0 +1,4 @@
+# Floatpie: the 8-bit splash, not Breeze's.
+[KSplash][$i]
+Theme=org.floatpie.pixel.light.desktop
+Engine=KSplashQML

@@ -2,9 +2,10 @@ import { Section } from "@/components/section";
 import { asset } from "@/lib/asset";
 
 const wallpapers = [
-  { file: "snow-forest", name: "Snow Forest", note: "the default" },
+  { file: "sunset-hills", name: "Sunset Hills", note: "the default" },
+  { file: "cloud-hills", name: "Cloud Hills" },
+  { file: "snow-forest", name: "Snow Forest" },
   { file: "firewatch-tower", name: "Firewatch Tower" },
-  { file: "morning", name: "Morning" },
   { file: "steeps-of-aurora", name: "Steeps of Aurora" },
   { file: "windwaker-island", name: "Windwaker Island" },
 ];
@@ -14,8 +15,8 @@ export function Wallpapers() {
     <Section
       id="art"
       eyebrow="Wallpapers"
-      title="Five skies, already on disk"
-      lede="The Borealis collection ships inside the image, so the picker works with no network at all. The login screen uses the same file the first session gets."
+      title="Sunset Hills, and a shelf of others"
+      lede="The Floatpie collection ships inside the image, so the picker works with no network at all. Sunset Hills is the default everywhere: the login screen, the first session's desktop and the lock screen. The DeltaPixel set and the rest of the collection are one click away in the picker."
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {wallpapers.map((wallpaper, index) => (

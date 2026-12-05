@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Floatpie"
+      }
+    ],
+    "Description": "Light pixel-art desktop: paper palette, square frames, same 8-bit splash",
+    "Id": "org.floatpie.pixel.light.desktop",
+    "License": "MIT",
+    "Name": "Floatpie Pixel Light",
+    "Version": "1.0"
+  },
+  "X-Plasma-APIVersion": "2"
+}

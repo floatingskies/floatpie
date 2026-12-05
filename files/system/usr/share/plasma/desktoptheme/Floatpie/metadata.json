@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Floatpie"
+      }
+    ],
+    "Category": "Plasma Style",
+    "Description": "Flat pixel-art Plasma style: square frames, 2px borders, forest palette",
+    "Id": "Floatpie",
+    "License": "MIT",
+    "Name": "Floatpie Pixel",
+    "Version": "1.0"
+  },
+  "X-Plasma-API": "5.0"
+}

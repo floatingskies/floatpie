@@ -33,9 +33,9 @@ jobs:
       matrix:
         recipe:
           # !! Add your recipes here
-          - borealis-latest.yml
+          - floatpie-latest.yml
           # the MacBook variant follows the latest channel, like Cerasus's does
-          - borealis-macbook.yml
+          - floatpie-macbook.yml
     steps:
        # the build is fully handled by the reusable github action
       - name: Build Custom Image
@@ -72,6 +72,6 @@ jobs:
       attestations: write
     uses: ./.github/workflows/build-iso.yml
     with:
-      # borealis-macbook publishes the macbook tag, not latest.
-      releases: '[{"name":"borealis","tag":"latest","slug":"latest","label":"Borealis","latest":true},{"name":"borealis-macbook","tag":"macbook","slug":"macbook","label":"Borealis MacBook","latest":false}]'
+      # floatpie-macbook publishes the macbook tag, not latest.
+      releases: '[{"name":"floatpie","tag":"latest","slug":"latest","label":"Floatpie","latest":true},{"name":"floatpie-macbook","tag":"macbook","slug":"macbook","label":"Floatpie MacBook","latest":false}]'
     secrets: inherit

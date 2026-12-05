@@ -10,6 +10,10 @@ const stack = [
   "HDMI-CEC",
   "~/ROMs",
   "Plasma 6",
+  "Floatpie theme",
+  "Pixeloid",
+  "Pixora icons",
+  "19 mascots",
   "Flatpak",
   "bootc",
   "BlueBuild",
@@ -17,12 +21,12 @@ const stack = [
 ];
 
 const dots = [
-  "bg-borealis-cyan",
-  "bg-borealis-pink",
-  "bg-borealis-violet",
-  "bg-borealis-green",
-  "bg-borealis-amber",
-  "bg-borealis-blue",
+  "bg-floatpie-cyan",
+  "bg-floatpie-pink",
+  "bg-floatpie-violet",
+  "bg-floatpie-green",
+  "bg-floatpie-amber",
+  "bg-floatpie-blue",
 ];
 
 export function StackStrip() {

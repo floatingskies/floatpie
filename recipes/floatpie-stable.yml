@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+name: floatpie
+# description will be included in the image's metadata
+description: >-
+  Floatpie - Aurora DX (KDE Plasma 6) rebuilt as a retrogaming station:
+  RetroDECK, RetroArch and the other front-ends install on first boot, Xbox and
+  generic USB controllers work out of the box, the boot splash and the desktop
+  are Floatpie's, and the image is tuned to stay usable on modest hardware.
+  This bootable container follows Aurora's stable image channel.
+alt-tags:
+  - stable
+  - stable-weekly
+
+# the base image to build on top of (FROM) and the version tag to use
+base-image: ghcr.io/ublue-os/aurora-dx
+image-version: stable
+
+# module configuration, executed in order
+# you can include multiple instances of the same module
+modules:
+  - from-file: features/floatpie.yml
+  - type: initramfs
+  # The channel is the only thing this recipe adds to the shared list.
+  - type: script
+    env:
+      RELEASE_TYPE: stable
+    scripts:
+      - set-os-release.sh

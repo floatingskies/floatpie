@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Floatpie pixel theme: 8-bit arrows. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="16" height="80" viewBox="0 0 16 80">
+  <g id="down-arrow"><path d="M 2 6 L 14 6 L 8 12 Z" fill="#2c2c2c"/></g>
+  <g id="up-arrow"><path d="M 2 6 L 14 6 L 8 12 Z" fill="#2c2c2c"/></g>
+  <g id="left-arrow"><path d="M 2 6 L 14 6 L 8 12 Z" fill="#2c2c2c"/></g>
+  <g id="right-arrow"><path d="M 2 6 L 14 6 L 8 12 Z" fill="#2c2c2c"/></g>
+  <g id="down-arrow-hover"><path d="M 2 6 L 14 6 L 8 12 Z" fill="#6E8CA0"/></g>
+  <g id="up-arrow-hover"><path d="M 2 6 L 14 6 L 8 12 Z" fill="#6E8CA0"/></g>
+  <g id="left-arrow-hover"><path d="M 2 6 L 14 6 L 8 12 Z" fill="#6E8CA0"/></g>
+  <g id="right-arrow-hover"><path d="M 2 6 L 14 6 L 8 12 Z" fill="#6E8CA0"/></g>
+</svg>

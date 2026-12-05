@@ -7,7 +7,7 @@ set -euo pipefail
 
 if [ $# -eq 0 ]; then
 	echo "Usage: $0 <recipe>"
-	echo "Example: $0 borealis-stable.yml"
+	echo "Example: $0 floatpie-stable.yml"
 	exit 1
 fi
 

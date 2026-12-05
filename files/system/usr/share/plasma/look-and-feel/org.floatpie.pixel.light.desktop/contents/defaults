@@ -1,0 +1,29 @@
+[kdeglobals][KDE]
+widgetStyle=Breeze
+LookAndFeelPackage=org.floatpie.pixel.light.desktop
+AnimationDurationFactor=0
+
+[kdeglobals][General]
+ColorScheme=FloatpieLight
+font=Pixeloid Sans,10,-1,5,50,0,0,0,0,0
+menuFont=Pixeloid Sans,10,-1,5,50,0,0,0,0,0
+
+[kdeglobals][Icons]
+Theme=Floatpie
+
+[Wallpaper]
+Image=/usr/share/backgrounds/Floatpie/floatpie-sunset-hills.jpg
+
+[plasmarc][Theme]
+name=FloatpieLight
+
+[kcminputrc][Mouse]
+cursorTheme=Floatpie-cursors
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=FloatpieLight
+
+[ksplashrc][KSplash]
+Theme=org.floatpie.pixel.light.desktop
+Engine=KSplashQML

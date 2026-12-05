@@ -1,13 +1,29 @@
-# Borealis: the one compositing default that matters for games.
+# Floatpie: square pixel window decoration.
 #
-# AllowTearing lets a fullscreen game present without waiting for vblank when
-# the game asks for it. It is a normal System Settings toggle ("Allow tearing
-# in fullscreen windows"), so anyone can turn it back off.
+# AllowTearing is the one compositing default that matters for games; the
+# decoration is locked so the desktop cannot fall back to Breeze's rounded
+# titlebars.
 #
-# Nothing else is set here on purpose. The previous version forced
-# GLCore=true and OpenGLIsUnsafe=false. That second key is KWin's *detected*
-# state, not a preference, so forcing it made KWin take the OpenGL path on GPUs
-# that cannot provide it and refuse to start the compositor: a black screen
-# with a mouse cursor over it, even when startplasma was run by hand.
+# The effects below are the ones worth turning off on the hardware this image
+# targets: blurred and contrasting translucency, and the animated open/close
+# and minimap effects. The pixel theme draws opaque surfaces, so none of them
+# were adding anything but frame time. Any of these can be switched back on in
+# System Settings -> Desktop Effects; this group is deliberately not locked.
 [Compositing]
 AllowTearing=true
+
+[Plugins]
+blurEnabled=false
+contrastEnabled=false
+kwin4_effect_fadeEnabled=false
+kwin4_effect_scaleEnabled=false
+kwin4_effect_glideEnabled=false
+kwin4_effect_slideEnabled=false
+magiclampEnabled=false
+wobblywindowsEnabled=false
+kwin4_effect_squashEnabled=false
+
+[org.kde.kdecoration2][$i]
+library=org.kde.kwin.aurorae
+theme=Floatpie
+borderSize=Normal

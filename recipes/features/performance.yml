@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-stage-list-v1.json
+# Performance for lower-end and modest machines, without turning the desktop
+# into somebody else's.
+#
+# The rule this image follows is "detect, adjust once, never force": a machine
+# that is doing fine keeps Plasma's animations, effects and file indexer, and a
+# machine that is not gets a profile applied once, which the user can undo with
+# `ujust floatpie-performance --reset`.
+#
+#   performance-profile.sh   applies or removes the per-user profile; also run
+#                            once automatically on a machine that is detected as
+#                            small (see the autostart entry shipped in
+#                            files/system/etc/xdg/autostart/)
+#   irqbalance               spreads interrupts over the cores on the older
+#                            multi-core machines where one core otherwise
+#                            carries every USB controller interrupt
+#   libva drivers            hardware video decode on old Intel iGPUs, which is
+#                            what makes 1080p video playable next to a desktop
+#
+# The system-wide half of this feature (zram, earlyoom, the sysctl knobs, the
+# journald caps and the module blacklist) lives in features/low-end.yml, because
+# those are the knobs that have to be right before the desktop starts. This file
+# is the part that runs in the session.
+modules:
+  - type: dnf
+    install:
+      skip-unavailable: true
+      packages:
+        - irqbalance
+        - libva-intel-driver
+        - libva-intel-media-driver
+
+  - type: systemd
+    system:
+      enabled:
+        - irqbalance.service
+
+  - type: script
+    snippets:
+      # Run from the session, not by the build.
+      - "chmod 755 /usr/libexec/floatpie/performance-profile.sh"

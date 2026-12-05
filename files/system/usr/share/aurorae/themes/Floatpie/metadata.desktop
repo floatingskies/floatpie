@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Floatpie
+Comment=Floatpie pixel window decoration
+Type=Service
+X-KDE-ServiceTypes=KDecoration
+X-KDE-PluginInfo-Author=Floatpie
+X-KDE-PluginInfo-Email=float@floatpie
+X-KDE-PluginInfo-Name=Floatpie
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=MIT
+X-KDE-PluginInfo-EnabledByDefault=true

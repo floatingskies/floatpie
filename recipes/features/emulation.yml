@@ -16,4 +16,4 @@ modules:
   - type: script
     snippets:
       - "mkdir -p /etc/skel/ROMs/arcade /etc/skel/ROMs/atari2600 /etc/skel/ROMs/dreamcast /etc/skel/ROMs/gb /etc/skel/ROMs/gba /etc/skel/ROMs/gbc /etc/skel/ROMs/genesis /etc/skel/ROMs/mame /etc/skel/ROMs/n64 /etc/skel/ROMs/nds /etc/skel/ROMs/nes /etc/skel/ROMs/ps2 /etc/skel/ROMs/psp /etc/skel/ROMs/psx /etc/skel/ROMs/saturn /etc/skel/ROMs/snes"
-      - "chmod 755 /usr/libexec/borealis/retro-video-fallback.sh"
+      - "chmod 755 /usr/libexec/floatpie/retro-video-fallback.sh"

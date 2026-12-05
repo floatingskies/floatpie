@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Floatpie"
+      }
+    ],
+    "Description": "Floatpie pixel window decoration",
+    "Id": "Floatpie",
+    "License": "MIT",
+    "Name": "Floatpie",
+    "Version": "1.0"
+  }
+}

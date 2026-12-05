@@ -5,10 +5,10 @@ export function Cta() {
   return (
     <section id="get" className="border-t border-white/5 py-16 md:py-20">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-borealis-violet/25 via-surface-2 to-borealis-cyan/20 p-8 md:p-12">
+        <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-floatpie-violet/25 via-surface-2 to-floatpie-cyan/20 p-8 md:p-12">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-borealis-pink/25 blur-[90px]"
+            className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-floatpie-pink/25 blur-[90px]"
           />
           <div
             aria-hidden="true"
@@ -41,11 +41,11 @@ export function Cta() {
                 href="#install"
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white/90"
               >
-                Get Borealis
+                Get Floatpie
                 <ArrowRightIcon className="h-4 w-4" />
               </a>
               <a
-                href="https://github.com/floatingskies/borealis"
+                href="https://github.com/floatingskies/floatpie"
                 className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/35"
               >
                 <GithubIcon className="h-4 w-4" />

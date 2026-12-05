@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+name: floatpie-macbook
+# description will be included in the image's metadata
+description: >-
+  Floatpie for the Intel MacBook Air (2012-2017), built on Aurora's latest
+  channel: the same Plasma desktop, the same retrogaming stack, plus the
+  Broadcom Wi-Fi and FaceTime HD camera drivers and the panel and suspend
+  settings those machines need.
+alt-tags:
+  - macbook
+
+# the base image to build on top of (FROM) and the version tag to use
+base-image: ghcr.io/ublue-os/aurora-dx
+image-version: latest
+
+# MacBook Air hardware is Intel only, so there is nothing to build for arm64.
+platforms:
+  - linux/amd64
+
+# module configuration, executed in order
+# you can include multiple instances of the same module
+modules:
+  - from-file: features/floatpie.yml
+  # Hardware support, installed before the initramfs is built so the modules
+  # are in it.
+  - from-file: features/macbook.yml
+  - type: initramfs
+  # The channel is the only thing this recipe adds to the shared list.
+  - type: script
+    env:
+      RELEASE_TYPE: latest
+    scripts:
+      - set-os-release.sh

@@ -8,7 +8,7 @@ set -euo pipefail
 # KDE only lists wallpapers that are packaged in /usr/share/wallpapers/<Id>/ with
 # a metadata.json (like kde-wallpapers / plasma-workspace-wallpapers do); bare
 # files dumped into /usr/share/backgrounds are ignored by the picker. The
-# collections Borealis ships flat (Auveiss-Modified, Nature) therefore need one
+# collections Floatpie ships flat (Auveiss-Modified, Nature) therefore need one
 # package per image.
 #
 # Usage:

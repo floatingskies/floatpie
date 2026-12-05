@@ -1,0 +1,9 @@
+# Floatpie lock screen: the same pixel sunset as the desktop and the greeter.
+# A user who picks another lock wallpaper keeps it, since this is only the
+# system-wide default that a fresh profile inherits.
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/backgrounds/Floatpie/floatpie-sunset-hills.jpg
+PreviewImage=file:///usr/share/backgrounds/Floatpie/floatpie-sunset-hills.jpg

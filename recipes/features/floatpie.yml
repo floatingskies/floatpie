@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-stage-list-v1.json
+# The one module list every Floatpie channel builds from: stable, latest and
+# macbook cannot drift apart, and a new feature is a single line here instead of
+# three.
+#
+# The order matters only where a later step reads what an earlier one shipped.
+# system-files puts the wallpapers, the boot splash, the Plasma defaults, the
+# portal and the /etc/skel skeleton in the image; the features after it install
+# the packages those files need and configure the login screen against the
+# wallpaper they find. The plymouth theme has to exist before the initramfs
+# module runs at the end of the recipe, which is why system-files is first.
+#
+# What is deliberately *not* here any more: the fonts, the devops package list
+# and the application list. Aurora DX already ships all of it, so layering them
+# again only created two owners for the same packages. What stays in the
+# recipes is what genuinely differs: the base channel, the RELEASE_TYPE that
+# set-os-release.sh stamps into /usr/lib/os-release, the performance profile,
+# the boot splash and the MacBook hardware feature that has to run before the
+# initramfs.
+modules:
+  - from-file: features/system-files.yml
+  - from-file: features/performance.yml
+  - from-file: features/low-end.yml
+  - from-file: features/updates.yml
+  - from-file: features/branding.yml
+  - from-file: features/plymouth.yml
+  - from-file: features/theme.yml
+  - from-file: features/retro.yml
+  - from-file: features/desktop.yml
+  - from-file: features/flatpaks.yml
+  - from-file: features/emulation.yml

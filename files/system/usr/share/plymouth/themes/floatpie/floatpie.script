@@ -1,0 +1,346 @@
+# Floatpie boot splash.
+#
+# A mix of the boot splashes the RetroPie images made familiar, rebuilt for
+# this image rather than copied:
+#
+#   * the centred logo of the RetroPie splash, here bobbing on a slow triangle
+#     wave with the FLOATPIE wordmark under it;
+#   * the chunky block loader of the arcade themes, here 26 pixel blocks that
+#     fill with boot progress and one that blinks ahead of the fill;
+#   * the small twinkling starfield of the "fade in" style themes, drawn as
+#     six-by-six pixel stars so it stays 8-bit at any resolution;
+#   * a password prompt and a mode label, drawn from pre-rendered pixel text
+#     instead of Image.Text(), so the theme needs no font in the initramfs.
+#
+# Everything is a sprite over a two-colour gradient, so it costs a handful of
+# small blits per frame and nothing is scaled at boot: the images are shipped
+# at the size they draw.
+
+screen.width = Window.GetWidth();
+screen.height = Window.GetHeight();
+
+Window.SetBackgroundTopColor(0.086, 0.086, 0.086);
+Window.SetBackgroundBottomColor(0.106, 0.106, 0.106);
+
+# ------------------------------------------------------------------ images
+logo.image = Image("logo.png");
+
+# ------------------------------------------------------------- mascots
+# The same mark in the colours of the Yoshi stable: solids, a rainbow and a
+# few pride flags. The boot swaps to the next one every second.
+logo.count = 19;
+logo.variants = [];
+logo.variants[0] = Image("logo-teal.png");
+logo.variants[1] = Image("logo-green.png");
+logo.variants[2] = Image("logo-red.png");
+logo.variants[3] = Image("logo-orange.png");
+logo.variants[4] = Image("logo-yellow.png");
+logo.variants[5] = Image("logo-lime.png");
+logo.variants[6] = Image("logo-cyan.png");
+logo.variants[7] = Image("logo-blue.png");
+logo.variants[8] = Image("logo-purple.png");
+logo.variants[9] = Image("logo-pink.png");
+logo.variants[10] = Image("logo-white.png");
+logo.variants[11] = Image("logo-gray.png");
+logo.variants[12] = Image("logo-rainbow.png");
+logo.variants[13] = Image("logo-lesbian.png");
+logo.variants[14] = Image("logo-trans.png");
+logo.variants[15] = Image("logo-bi.png");
+logo.variants[16] = Image("logo-pan.png");
+logo.variants[17] = Image("logo-nonbinary.png");
+logo.variants[18] = Image("logo-ace.png");
+logo.index = 0;
+
+wordmark.image = Image("wordmark.png");
+star.image = Image("star.png");
+block.image = Image("block.png");
+block_empty.image = Image("block-empty.png");
+bullet.image = Image("bullet.png");
+loading.image = Image("label-loading.png");
+password_label.image = Image("label-password.png");
+wait_label.image = Image("label-wait.png");
+shutdown_label.image = Image("label-shutdown.png");
+update_label.image = Image("label-update.png");
+
+# ------------------------------------------------------------------- stars
+star_count = 18;
+stars = [];
+for (star_index = 0; star_index < star_count; star_index++) {
+    stars[star_index].sprite = Sprite(star.image);
+    stars[star_index].x = (star_index * 397) % screen.width;
+    stars[star_index].y = (star_index * 211) % (screen.height * 3 / 4);
+    stars[star_index].sprite.SetPosition(stars[star_index].x, stars[star_index].y, 1);
+    stars[star_index].sprite.SetOpacity(0.25);
+}
+
+# -------------------------------------------------------------------- logo
+logo.base_y = (screen.height / 2) - logo.image.GetHeight() - 12;
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetPosition((screen.width - logo.image.GetWidth()) / 2, logo.base_y, 10);
+
+wordmark.base_y = logo.base_y + logo.image.GetHeight() + 6;
+wordmark.sprite = Sprite(wordmark.image);
+wordmark.sprite.SetPosition((screen.width - wordmark.image.GetWidth()) / 2, wordmark.base_y, 10);
+
+# -------------------------------------------------------------- label row
+label_y = wordmark.base_y + wordmark.image.GetHeight() + 14;
+loading.sprite = Sprite(loading.image);
+loading.sprite.SetPosition((screen.width - loading.image.GetWidth()) / 2, label_y, 10);
+loading.sprite.SetOpacity(1);
+
+password_label.sprite = Sprite(password_label.image);
+password_label.sprite.SetPosition((screen.width - password_label.image.GetWidth()) / 2, label_y, 10);
+password_label.sprite.SetOpacity(0);
+
+wait_label.sprite = Sprite(wait_label.image);
+wait_label.sprite.SetPosition((screen.width - wait_label.image.GetWidth()) / 2, label_y, 10);
+wait_label.sprite.SetOpacity(0);
+
+shutdown_label.sprite = Sprite(shutdown_label.image);
+shutdown_label.sprite.SetPosition((screen.width - shutdown_label.image.GetWidth()) / 2, label_y, 10);
+shutdown_label.sprite.SetOpacity(0);
+
+update_label.sprite = Sprite(update_label.image);
+update_label.sprite.SetPosition((screen.width - update_label.image.GetWidth()) / 2, label_y, 10);
+update_label.sprite.SetOpacity(0);
+
+# ------------------------------------------------------------- progress bar
+block_count = 26;
+block_gap = 6;
+bar.width = block_count * (block.image.GetWidth() + block_gap) - block_gap;
+bar.x = (screen.width - bar.width) / 2;
+bar.y = screen.height * 4 / 5;
+
+blocks = [];
+for (block_index = 0; block_index < block_count; block_index++) {
+    blocks[block_index].sprite = Sprite(block_empty.image);
+    blocks[block_index].sprite.SetPosition(bar.x + block_index * (block.image.GetWidth() + block_gap), bar.y, 5);
+}
+
+# ---------------------------------------------------------- yoshi parade
+# Nine minis in the colours of the stable stand along the loader and bob out of
+# step, so the boot has a row of Yoshi-coloured mascots rather than one mark.
+parade.count = 9;
+parade.mini = [];
+parade.mini[0] = Image("mini-green.png");
+parade.mini[1] = Image("mini-red.png");
+parade.mini[2] = Image("mini-orange.png");
+parade.mini[3] = Image("mini-yellow.png");
+parade.mini[4] = Image("mini-cyan.png");
+parade.mini[5] = Image("mini-blue.png");
+parade.mini[6] = Image("mini-purple.png");
+parade.mini[7] = Image("mini-pink.png");
+parade.mini[8] = Image("mini-rainbow.png");
+
+parade.sprites = [];
+for (parade_index = 0; parade_index < parade.count; parade_index++) {
+    parade.sprites[parade_index].sprite = Sprite(parade.mini[parade_index]);
+    parade.sprites[parade_index].x = bar.x + (parade_index + 1) * bar.width / (parade.count + 1)
+        - parade.mini[parade_index].GetWidth() / 2;
+    parade.sprites[parade_index].base_y = bar.y - parade.mini[parade_index].GetHeight() - 4;
+    parade.sprites[parade_index].sprite.SetPosition(parade.sprites[parade_index].x,
+        parade.sprites[parade_index].base_y, 6);
+}
+
+bar.progress = 0;
+bar.filled = 0;
+bar.blink_state = 0;
+
+# ---------------------------------------------------------------- password
+bullets = [];
+bullet.max = 32;
+
+status = "normal";
+frame = 0;
+fading = 0;
+
+fun set_label(name) {
+    loading.sprite.SetOpacity(0);
+    wait_label.sprite.SetOpacity(0);
+    password_label.sprite.SetOpacity(0);
+    shutdown_label.sprite.SetOpacity(0);
+    update_label.sprite.SetOpacity(0);
+
+    if (name == "loading") {
+        loading.sprite.SetOpacity(1);
+    }
+    if (name == "wait") {
+        wait_label.sprite.SetOpacity(1);
+    }
+    if (name == "password") {
+        password_label.sprite.SetOpacity(1);
+    }
+    if (name == "shutdown") {
+        shutdown_label.sprite.SetOpacity(1);
+    }
+    if (name == "update") {
+        update_label.sprite.SetOpacity(1);
+    }
+}
+
+fun draw_bar() {
+    for (bar_index = 0; bar_index < block_count; bar_index++) {
+        if (bar_index < bar.filled) {
+            blocks[bar_index].sprite.SetImage(block.image);
+        } else {
+            blocks[bar_index].sprite.SetImage(block_empty.image);
+        }
+    }
+    bar.blink_state = 0;
+}
+
+fun progress_callback(duration, progress) {
+    bar.progress = progress;
+    bar.filled = Math.Int(progress * block_count);
+    if (bar.filled < 0) {
+        bar.filled = 0;
+    }
+    if (bar.filled > block_count) {
+        bar.filled = block_count;
+    }
+    draw_bar();
+}
+
+fun display_password_callback(prompt, entered) {
+    status = "password";
+    set_label("password");
+
+    for (bullet_index = 0; bullet_index < bullet.max; bullet_index++) {
+        if (bullet_index < entered) {
+            if (!bullets[bullet_index]) {
+                bullets[bullet_index].sprite = Sprite(bullet.image);
+                bullets[bullet_index].sprite.SetPosition(
+                    (screen.width - (bullet.max * (bullet.image.GetWidth() + 2))) / 2 + bullet_index * (bullet.image.GetWidth() + 2),
+                    password_label.sprite.GetY() + password_label.image.GetHeight() + 8,
+                    10);
+            }
+            bullets[bullet_index].sprite.SetOpacity(1);
+        } else {
+            if (bullets[bullet_index]) {
+                bullets[bullet_index].sprite.SetOpacity(0);
+            }
+        }
+    }
+}
+
+fun display_normal_callback() {
+    status = "normal";
+    set_label("loading");
+    for (normal_index = 0; normal_index < bullet.max; normal_index++) {
+        if (bullets[normal_index]) {
+            bullets[normal_index].sprite.SetOpacity(0);
+        }
+    }
+}
+
+fun display_message_callback(text) {
+    # Boot messages are not drawn: the label above the bar is the message.
+    set_label("wait");
+}
+
+fun hide_message_callback(text) {
+    if (status == "normal") {
+        set_label("loading");
+    }
+}
+
+fun quit_callback() {
+    fading = 1;
+}
+
+fun update_status_callback(status_text) {
+    if (status == "normal") {
+        set_label("update");
+    }
+}
+
+fun refresh_callback() {
+    frame = frame + 1;
+
+    # Bob the logo on a triangle wave: 0..5 px over 90 frames.
+    if (status != "password") {
+        bob_phase = frame % 90;
+        if (bob_phase > 45) {
+            bob_phase = 90 - bob_phase;
+        }
+        bob = bob_phase / 9;
+        logo.sprite.SetY(logo.base_y - bob);
+        wordmark.sprite.SetY(wordmark.base_y - bob);
+    }
+
+    # Colour swap: the mascot takes the next colour once a second.
+    if (status != "password" && frame % 60 == 0) {
+        logo.index = (logo.index + 1) % logo.count;
+        logo.sprite.SetImage(logo.variants[logo.index]);
+    }
+
+    # Parade: the minis bob out of step across the loader, and all of them hop
+    # once the boot reaches the end.
+    for (parade_walk = 0; parade_walk < parade.count; parade_walk++) {
+        parade_phase = (frame + parade_walk * 11) % 70;
+        if (parade_phase > 35) {
+            parade_phase = 70 - parade_phase;
+        }
+        parade_hop = 0;
+        if (bar.progress > 0.995) {
+            parade_hop = 6;
+        }
+        parade.sprites[parade_walk].sprite.SetY(
+            parade.sprites[parade_walk].base_y - parade_phase / 6 - parade_hop);
+    }
+
+    # Twinkle: every star runs the same triangle wave with its own offset.
+    for (twinkle_index = 0; twinkle_index < star_count; twinkle_index++) {
+        twinkle_phase = (frame + twinkle_index * 7) % 120;
+        if (twinkle_phase > 60) {
+            twinkle_phase = 120 - twinkle_phase;
+        }
+        stars[twinkle_index].sprite.SetOpacity(0.12 + twinkle_phase / 120);
+    }
+
+    # The block after the filled ones blinks while the boot is still working.
+    if (status == "normal" && bar.filled < block_count) {
+        blink_phase = frame % 40;
+        if (blink_phase < 20) {
+            if (bar.blink_state == 0) {
+                blocks[bar.filled].sprite.SetImage(block.image);
+                bar.blink_state = 1;
+            }
+        } else {
+            if (bar.blink_state == 1) {
+                blocks[bar.filled].sprite.SetImage(block_empty.image);
+                bar.blink_state = 0;
+            }
+        }
+    }
+
+    if (fading == 1) {
+        fade = frame % 60;
+        logo.sprite.SetOpacity(1 - fade / 60);
+        wordmark.sprite.SetOpacity(1 - fade / 60);
+    }
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+Plymouth.SetBootProgressFunction(progress_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+Plymouth.SetDisplayMessageFunction(display_message_callback);
+Plymouth.SetHideMessageFunction(hide_message_callback);
+Plymouth.SetUpdateStatusFunction(update_status_callback);
+Plymouth.SetQuitFunction(quit_callback);
+
+if (Plymouth.GetMode() == "shutdown") {
+    set_label("shutdown");
+    for (mode_index = 0; mode_index < block_count; mode_index++) {
+        blocks[mode_index].sprite.SetOpacity(0);
+    }
+}
+
+if (Plymouth.GetMode() == "updates" || Plymouth.GetMode() == "system-upgrade") {
+    set_label("update");
+}
+
+if (Plymouth.GetMode() == "firmware-upgrade") {
+    set_label("update");
+}

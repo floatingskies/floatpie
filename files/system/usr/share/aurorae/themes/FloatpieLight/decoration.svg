@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Floatpie pixel decoration. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <g id="decoration-center">
+    <rect x="2" y="24" width="60" height="36" fill="#cacaca"/>
+    <rect x="2" y="24" width="60" height="36" fill="#f1f1f1"/>
+  </g>
+  <g id="decoration-top">
+    <rect x="2" y="0" width="60" height="24" fill="#cacaca"/>
+    <rect x="2" y="2" width="60" height="21" fill="#e4e4e4"/>
+    <rect x="2" y="23" width="60" height="1" fill="#ababab"/>
+  </g>
+  <g id="decoration-bottom">
+    <rect x="2" y="60" width="60" height="4" fill="#cacaca"/>
+    <rect x="2" y="60" width="60" height="4" fill="#cacaca"/>
+  </g>
+  <g id="decoration-left">
+    <rect x="0" y="24" width="2" height="36" fill="#cacaca"/>
+  </g>
+  <g id="decoration-right">
+    <rect x="62" y="24" width="2" height="36" fill="#cacaca"/>
+  </g>
+  <g id="decoration-topleft">
+    <rect x="0" y="0" width="2" height="24" fill="#cacaca"/>
+  </g>
+  <g id="decoration-topright">
+    <rect x="62" y="0" width="2" height="24" fill="#cacaca"/>
+  </g>
+  <g id="decoration-bottomleft">
+    <rect x="0" y="60" width="2" height="4" fill="#cacaca"/>
+  </g>
+  <g id="decoration-bottomright">
+    <rect x="62" y="60" width="2" height="4" fill="#cacaca"/>
+  </g>
+  <g id="decoration-top-accent"><rect x="2" y="0" width="60" height="1" fill="#6E8CA0"/></g>
+  <g id="decoration-inactive-center">
+    <rect x="2" y="24" width="60" height="36" fill="#cacaca"/>
+    <rect x="2" y="24" width="60" height="36" fill="#f1f1f1"/>
+  </g>
+  <g id="decoration-inactive-top">
+    <rect x="2" y="0" width="60" height="24" fill="#cacaca"/>
+    <rect x="2" y="2" width="60" height="21" fill="#0C1510"/>
+    <rect x="2" y="23" width="60" height="1" fill="#cdcdcd"/>
+  </g>
+  <g id="decoration-inactive-bottom">
+    <rect x="2" y="60" width="60" height="4" fill="#cacaca"/>
+    <rect x="2" y="60" width="60" height="4" fill="#cacaca"/>
+  </g>
+  <g id="decoration-inactive-left">
+    <rect x="0" y="24" width="2" height="36" fill="#cacaca"/>
+  </g>
+  <g id="decoration-inactive-right">
+    <rect x="62" y="24" width="2" height="36" fill="#cacaca"/>
+  </g>
+  <g id="decoration-inactive-topleft">
+    <rect x="0" y="0" width="2" height="24" fill="#cacaca"/>
+  </g>
+  <g id="decoration-inactive-topright">
+    <rect x="62" y="0" width="2" height="24" fill="#cacaca"/>
+  </g>
+  <g id="decoration-inactive-bottomleft">
+    <rect x="0" y="60" width="2" height="4" fill="#cacaca"/>
+  </g>
+  <g id="decoration-inactive-bottomright">
+    <rect x="62" y="60" width="2" height="4" fill="#cacaca"/>
+  </g>
+  <g id="decoration-inactive-top-accent"><rect x="2" y="0" width="60" height="1" fill="#6E8CA0"/></g>
+
+</svg>

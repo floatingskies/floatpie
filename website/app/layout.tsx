@@ -21,9 +21,9 @@ const geistMono = Geist_Mono({
 // path is already part of the asset URL. The Pages workflow sets SITE_URL.
 const siteUrl = new URL(process.env.SITE_URL ?? "https://floatingskies.github.io");
 
-const title = "Borealis - Aurora DX, rebuilt for retrogaming";
+const title = "Floatpie - a retrogaming desk in pixel-art KDE Plasma";
 const description =
-  "A retrogaming desk on Aurora's base: RetroArch, EmulationStation-DE and RetroDECK install on first boot, Xbox and generic USB controllers work out of the box, on top of a signed, updateable Fedora Atomic desktop.";
+  "A retrogaming desk on Aurora's base: RetroArch, EmulationStation-DE and RetroDECK install on first boot, controllers work out of the box, and the desktop is a locked pixel-art Plasma 6 with its own icon theme, fonts and a mascot in nineteen colours.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
     type: "website",
     title,
     description,
-    siteName: "Borealis",
-    images: [{ url: asset("/brand/logo.png"), width: 462, height: 480, alt: "Borealis" }],
+    siteName: "Floatpie",
+    images: [{ url: asset("/brand/logo.png"), width: 462, height: 480, alt: "Floatpie" }],
   },
   twitter: {
     card: "summary_large_image",

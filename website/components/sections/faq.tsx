@@ -4,7 +4,7 @@ import { Section } from "@/components/section";
 const questions = [
   {
     q: "Is this Bazzite?",
-    a: "It is the Bazzite idea applied to a retrogaming machine on Aurora's base: the emulators and the controller support belong in the image, not in a tutorial. Bazzite ships its own kernel, Steam and a Gaming Mode session for modern PC games; Borealis keeps Aurora's kernel, Plasma and tooling and aims at emulation instead.",
+    a: "It is the Bazzite idea applied to a retrogaming machine on Aurora's base: the emulators and the controller support belong in the image, not in a tutorial. Bazzite ships its own kernel, Steam and a Gaming Mode session for modern PC games; Floatpie keeps Aurora's kernel, Plasma and tooling and aims at emulation instead.",
   },
   {
     q: "Does Steam work on it?",
@@ -20,11 +20,23 @@ const questions = [
   },
   {
     q: "Do I need a Vulkan-capable GPU?",
-    a: "RetroDECK does, by design. RetroArch and EmulationStation-DE do not: if the machine has no Vulkan driver at all, Borealis rewrites RetroArch's video driver to OpenGL once, on first login, and leaves the rest of your config alone.",
+    a: "RetroDECK does, by design. RetroArch and EmulationStation-DE do not: if the machine has no Vulkan driver at all, Floatpie rewrites RetroArch's video driver to OpenGL once, on first login, and leaves the rest of your config alone.",
   },
   {
     q: "Do my settings survive a rebase?",
-    a: "Yes. /home is never touched, and the image deliberately sets almost nothing system-wide: one KWin compositing key, the sound theme and the wallpaper. Fonts, animations and the rest are whatever you set in System Settings.",
+    a: "/home is never touched, so your files, app settings and ROMs stay. The desktop theme is the exception on purpose: the colour scheme, Plasma style, decoration, icon theme, cursor and fonts are locked with immutable KConfig groups so an update or a Global Theme switch cannot put Breeze back. ujust floatpie-theme-light and floatpie-theme-dark switch variants, and floatpie-theme-unlock moves the locks aside if you want to change them by hand.",
+  },
+  {
+    q: "What are the coloured mascots?",
+    a: "The Floatpie slime comes in nineteen colourways: twelve solids, a rainbow and the lesbian, trans, bi, pan, nonbinary and ace flags, in the spirit of the different coloured Yoshis. The plymouth theme cycles through them and parades a row of minis along the loader, the Plasma login splash picks one per session, and every colour is also a plain PNG in /usr/share/pixmaps/floatpie/.",
+  },
+  {
+    q: "Why do the panel and System Settings have custom icons?",
+    a: "Because the Floatpie icon theme is Pixora and Pixelitos all the way down, with the names those two do not ship drawn in the same 16x16 pixel grid: battery levels, Wi-Fi, Bluetooth, media keys, arrows, dialog marks, view modes and the print/USB/SSD icons. Breeze is not in the inheritance chain any more, so a missing icon falls back to the generic hicolor artwork instead of turning into a Breeze icon.",
+  },
+  {
+    q: "Is it slow on old hardware?",
+    a: "The image is tuned for the opposite: Baloo file indexing is off, Plasma animations are instant, KWin's blur, contrast and window-open effects are off, NetworkManager-wait-online, ModemManager, PackageKit and cups-browsed are disabled, zram and earlyoom are configured, and tuned is the power engine. ujust floatpie-performance re-applies the per-user profile, and floatpie-performance-reset removes it.",
   },
   {
     q: "Why did my login screen go black before?",
@@ -32,7 +44,7 @@ const questions = [
   },
   {
     q: "Can I build my own?",
-    a: "Yes. It is a BlueBuild repo: fork it, edit the feature files under recipes/features/, and run ./build-image.sh borealis-stable.yml. The README documents the rules the overlay follows.",
+    a: "Yes. It is a BlueBuild repo: fork it, edit the feature files under recipes/features/, and run ./build-image.sh floatpie-stable.yml. The README documents the rules the overlay follows.",
   },
 ];
 

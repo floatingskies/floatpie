@@ -1,0 +1,9 @@
+# Floatpie: no file indexer.
+#
+# Baloo walks every file a new user owns, indexes its text and keeps a database
+# in ~/.local/share/baloo. On the small disks and old CPUs this image targets
+# that is pure cost: nothing on a retrogaming desk searches file contents, and
+# the Tracker-style load shows up as disk chatter for the first hour of every
+# session. The indexer can be switched back on in System Settings -> Search.
+[Basic Settings]
+Indexing-Enabled=false

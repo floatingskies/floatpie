@@ -1,0 +1,6 @@
+# Floatpie: GTK2 applications (GIMP plugins, old installers) get the same
+# Squared colours and the Pixeloid font as the rest of the desktop.
+gtk-theme-name = "Squared"
+gtk-icon-theme-name = "Floatpie"
+gtk-font-name = "Pixeloid Sans 10"
+gtk-cursor-theme-name = "Floatpie-cursors"

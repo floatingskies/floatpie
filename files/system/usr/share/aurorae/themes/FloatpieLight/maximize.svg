@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Floatpie pixel decoration button. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="20" height="18" viewBox="0 0 20 18">
+  <g id="active-center">
+    <rect x="0" y="0" width="20" height="18" fill="#e4e4e4"/>
+    <path d="M0 0 L10 0 L10 10 L0 10 Z M2 2 L2 8 L8 8 L8 2 Z" fill="#2c2c2c" transform="translate(5,4)"/>
+  </g>
+  <g id="inactive-center">
+    <rect x="0" y="0" width="20" height="18" fill="#cacaca"/>
+    <path d="M0 0 L10 0 L10 10 L0 10 Z M2 2 L2 8 L8 8 L8 2 Z" fill="#2c2c2c" transform="translate(5,4)"/>
+  </g>
+  <g id="hover-center">
+    <rect x="0" y="0" width="20" height="18" fill="#dcdcdc"/>
+    <path d="M0 0 L10 0 L10 10 L0 10 Z M2 2 L2 8 L8 8 L8 2 Z" fill="#6E8CA0" transform="translate(5,4)"/>
+  </g>
+  <g id="pressed-center">
+    <rect x="0" y="0" width="20" height="18" fill="#1c1c1c"/>
+    <path d="M0 0 L10 0 L10 10 L0 10 Z M2 2 L2 8 L8 8 L8 2 Z" fill="#2c2c2c" transform="translate(5,4)"/>
+  </g>
+  <g id="hover-inactive-center">
+    <rect x="0" y="0" width="22" height="20" fill="#0C1510"/>
+    <path d="M0 0 L10 0 L10 10 L0 10 Z M2 2 L2 8 L8 8 L8 2 Z" fill="#6f6f6f" transform="translate(5,4)"/>
+  </g>
+  <g id="pressed-inactive-center">
+    <rect x="0" y="0" width="22" height="20" fill="#0C1510"/>
+    <path d="M0 0 L10 0 L10 10 L0 10 Z M2 2 L2 8 L8 8 L8 2 Z" fill="#6f6f6f" transform="translate(5,4)"/>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Convenience helper: generate an offline install ISO of the Borealis image
+# Convenience helper: generate an offline install ISO of the Floatpie image
 # using the community build-container-installer image (the same generic client
 # many Universal Blue forks use).
 #
@@ -12,7 +12,7 @@ set -euo pipefail
 # Usage:
 #   ./download-iso.sh [IMAGE_NAME] [IMAGE_TAG] [IMAGE_REPO]
 #
-#   IMAGE_NAME is borealis (default)
+#   IMAGE_NAME is floatpie (default)
 #   IMAGE_TAG  is one of stable, latest (default is stable)
 #   IMAGE_REPO is the container registry + namespace (default ghcr.io/floatingskies)
 
@@ -21,7 +21,7 @@ if ! command -v podman >/dev/null 2>&1; then
     exit 1
 fi
 
-IMAGE_NAME="${1:-borealis}"
+IMAGE_NAME="${1:-floatpie}"
 IMAGE_TAG="${2:-stable}"
 IMAGE_REPO="${3:-ghcr.io/floatingskies}"
 

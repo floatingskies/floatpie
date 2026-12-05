@@ -3,10 +3,10 @@
 #
 # BASE_IMAGE          : the image the live session boots from
 # INSTALL_IMAGE_PAYLOAD: the image anaconda installs to disk
-# Both default to the stable Borealis image.
+# Both default to the stable Floatpie image.
 
-ARG BASE_IMAGE=${BASE_IMAGE:-ghcr.io/floatingskies/borealis:stable}
-ARG INSTALL_IMAGE_PAYLOAD=${INSTALL_IMAGE_PAYLOAD:-ghcr.io/floatingskies/borealis:stable}
+ARG BASE_IMAGE=${BASE_IMAGE:-ghcr.io/floatingskies/floatpie:stable}
+ARG INSTALL_IMAGE_PAYLOAD=${INSTALL_IMAGE_PAYLOAD:-ghcr.io/floatingskies/floatpie:stable}
 
 FROM $BASE_IMAGE
 ARG BASE_IMAGE

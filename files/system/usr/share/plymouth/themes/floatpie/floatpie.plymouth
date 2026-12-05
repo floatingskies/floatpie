@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Floatpie
+Description=Floatpie: a pixel mark, a row of chunky progress blocks and a dark sky
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/floatpie
+ScriptFile=/usr/share/plymouth/themes/floatpie/floatpie.script

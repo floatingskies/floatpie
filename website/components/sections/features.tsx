@@ -12,51 +12,51 @@ const features = [
   {
     icon: CartridgeIcon,
     title: "The emulators are already there",
-    body: "RetroArch, EmulationStation-DE and RetroDECK install themselves on first boot through flatpak's own preinstall API. Nothing is baked into the image or the ISO, so they update like any other app and stay uninstalled if you remove them.",
+    body: "RetroArch, EmulationStation-DE and RetroDECK install themselves on first boot through flatpak's own preinstall API. Nothing is baked into the image, so they update like any other app and stay uninstalled if you remove them.",
     detail:
       "org.libretro.RetroArch · org.es_de.emulationstation-de · net.retrodeck.retrodeck",
-    accent: "text-borealis-cyan",
-    rule: "from-borealis-cyan/80 to-borealis-blue/20",
+    accent: "text-floatpie-cyan",
+    rule: "from-floatpie-cyan/80 to-floatpie-blue/20",
   },
   {
     icon: GamepadIcon,
     title: "Pads just work",
-    body: "Aurora's base already carries Universal Blue's prebuilt controller akmods, so the Xbox wireless dongle driver is there and matched to the shipped kernel. Generic USB gamepads get real udev rules, Input Remapper is enabled for per-device mappings, and AntiMicroX covers pads that report no layout at all.",
+    body: "Aurora's base already carries Universal Blue's prebuilt controller akmods, so the Xbox wireless dongle driver is matched to the shipped kernel. Generic USB gamepads get real udev rules, Input Remapper is enabled for per-device mappings, and AntiMicroX covers pads that report no layout at all.",
     detail: "kmod-xone · game-devices-udev · input-remapper · antimicrox",
-    accent: "text-borealis-pink",
-    rule: "from-borealis-pink/80 to-borealis-violet/20",
+    accent: "text-floatpie-pink",
+    rule: "from-floatpie-pink/80 to-floatpie-violet/20",
   },
   {
     icon: MonitorIcon,
-    title: "A desk that belongs under a TV",
-    body: "HDMI-CEC, so the TV remote and the box wake each other. A ~/ROMs folder per system for every new account, named the way the front-ends expect. And plain Plasma underneath, not a locked-down console session.",
-    detail: "libcec · ~/ROMs/nes … ~/ROMs/snes · Plasma 6",
-    accent: "text-borealis-amber",
-    rule: "from-borealis-amber/80 to-borealis-pink/20",
+    title: "The desktop is part of the look",
+    body: "Not Plasma with a wallpaper on top: Floatpie ships its own pixel Plasma style, square Aurorae frames, a light and a dark variant, Pixeloid fonts, Pixora and Pixelitos icons with the gaps drawn in the same pixel grid, and a plymouth and login splash that share the boot's loader. Breeze is not in the fallback chain at all.",
+    detail: "Floatpie · FloatpieLight · Pixeloid · Pixora · Pixelitos",
+    accent: "text-floatpie-amber",
+    rule: "from-floatpie-amber/80 to-floatpie-pink/20",
+  },
+  {
+    icon: LayersIcon,
+    title: "Nineteen mascots, not one",
+    body: "The slime has a whole Yoshi stable behind it: green, red, orange, yellow, lime, cyan, teal, blue, purple, pink, white and gray, a rainbow, and the lesbian, trans, bi, pan, nonbinary and ace flag variants. The boot splash cycles through them and parades a row of minis along the loader; the login splash picks one per session. They are also shipped as plain images you can use anywhere.",
+    detail: "/usr/share/pixmaps/floatpie/logo-*.png · /usr/share/floatpie/mascots/",
+    accent: "text-floatpie-green",
+    rule: "from-floatpie-green/80 to-floatpie-cyan/20",
   },
   {
     icon: TerminalIcon,
-    title: "It runs on machines without Vulkan",
-    body: "On a machine with no Vulkan driver, a black window with no menu is a bug. On first login Borealis points RetroArch at its OpenGL driver, once, in place, without touching the rest of your config.",
-    detail: 'video_driver = "gl" · /usr/share/vulkan/icd.d/',
-    accent: "text-borealis-green",
-    rule: "from-borealis-green/80 to-borealis-cyan/20",
+    title: "Quiet by default",
+    body: "The file indexer is off, Plasma's animations are instant, KWin's blur and window-open effects are off, and boot no longer waits for a network that nothing needs. No PackageKit refresh loop, no modem daemon on a desk machine. `ujust floatpie-performance --reset` puts all of it back if you disagree.",
+    detail: "baloo off · effects off · no wait-online · ujust floatpie-performance",
+    accent: "text-floatpie-blue",
+    rule: "from-floatpie-blue/80 to-floatpie-violet/20",
   },
   {
     icon: ShieldIcon,
     title: "Still an Aurora, still signed",
-    body: "Everything Aurora gives you is intact: signed images, atomic updates, bootable rollbacks, Secure Boot enrollment, ujust recipes and the whole Universal Blue toolbox.",
-    detail: "cosign · bootc · rpm-ostree rollback · ujust",
-    accent: "text-borealis-violet",
-    rule: "from-borealis-violet/80 to-borealis-blue/20",
-  },
-  {
-    icon: LayersIcon,
-    title: "Two channels and a MacBook",
-    body: "stable follows Aurora weekly, latest follows it daily, and macbook is the same image with the Broadcom Wi-Fi and FaceTime HD drivers for the 2012-2017 Air. All three are x86_64 only.",
-    detail: "borealis:stable · borealis:latest · borealis:macbook",
-    accent: "text-borealis-blue",
-    rule: "from-borealis-blue/80 to-borealis-green/20",
+    body: "Everything Aurora gives you is intact: signed images, atomic updates, bootable rollbacks, Secure Boot enrollment, ujust recipes and the whole Universal Blue toolbox. stable follows Aurora weekly, latest daily, and macbook carries the Broadcom and FaceTime HD drivers for 2012-2017 Airs.",
+    detail: "cosign · bootc · rpm-ostree rollback · floatpie:{stable,latest,macbook}",
+    accent: "text-floatpie-violet",
+    rule: "from-floatpie-violet/80 to-floatpie-blue/20",
   },
 ];
 
@@ -65,27 +65,25 @@ export function Features() {
     <Section
       id="desktop"
       eyebrow="What you get"
-      title="A retrogaming desk with a maintenance story"
-      lede="Borealis is a thin overlay on Aurora DX. The emulators, the pad support and the few settings a couch machine needs are the part worth having in the image; the rest is left to upstream, which is what keeps updates boring."
+      title="A retrogaming desk that looks the part"
+      lede="Floatpie is a thin overlay on Aurora DX, but not a skin on top of stock Plasma: the theme, the icons, the fonts, the splashes and the default wallpaper are the image's, and they are locked so an update cannot quietly turn the desk back into Breeze."
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {features.map(({ icon: Icon, title, body, detail, accent, rule }) => (
           <article
             key={title}
-            className="group relative overflow-hidden rounded-3xl border border-line bg-surface/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/15 hover:bg-surface-2/70 hover:shadow-2xl hover:shadow-borealis-violet/10"
+            className="group relative overflow-hidden rounded-3xl border border-line bg-surface/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/15 hover:bg-surface-2/70 hover:shadow-2xl hover:shadow-floatpie-violet/10"
           >
             <div
               aria-hidden="true"
               className={`absolute inset-x-6 top-0 h-px bg-gradient-to-r ${rule} opacity-80`}
             />
-            <div
-              className={`inline-flex rounded-2xl border border-white/10 bg-white/5 p-3 ${accent}`}
-            >
+            <div className={`inline-flex rounded-2xl border border-white/10 bg-white/5 p-2.5 ${accent}`}>
               <Icon />
             </div>
-            <h3 className="mt-5 text-lg font-semibold tracking-tight">{title}</h3>
+            <h3 className="mt-4 text-base font-semibold">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-fog">{body}</p>
-            <p className="mt-5 break-words rounded-xl border border-white/5 bg-ink/60 px-3 py-2 font-mono text-[11px] leading-relaxed text-fog/60">
+            <p className="mt-4 break-words font-mono text-[11px] leading-relaxed text-fog/60">
               {detail}
             </p>
           </article>

@@ -1,33 +1,35 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/module-stage-list-v1.json
-# Borealis branding: every slot where the image shows a distro mark gets the
-# Borealis artwork in place of Aurora's.
+# Floatpie branding: every slot where the image shows a distro mark gets the
+# Floatpie artwork in place of Aurora's.
 #
-# The artwork is one file, files/branding/borealis-logo.png, and the build never
+# The artwork is one file, `floatpie.png` in the repo root, and the build never
 # resizes it. Each slot therefore ships a copy pre-rendered at the size that
 # slot draws (files/branding/pixmaps/), and the scalable slots ship an SVG that
 # wraps that render as an embedded base64 PNG, which Qt renders and which keeps
-# the icon scalable as far as the raster allows.
+# the icon scalable as far as the raster allows. The wordmark next to the mark
+# in the banners and in the plymouth watermark is the same 5x7 pixel font as the
+# boot splash, so the whole identity stays one drawing style.
 #
-# This overwrites Aurora's pixmaps, which an earlier version of this recipe
-# deliberately stopped doing. The bug then was different: one 1008x1048
-# full-colour PNG was copied onto *every* name in the set, symbolic icons
-# included, so the app menu and the task manager drew large opaque squares.
-# These copies are rendered per slot instead - a 256px mark for the 256px system
-# logo, a 92px one inside the 400x100 banner, 192px inside the SVG icons - so a
-# colour mark sits where a colour mark belongs.
+# This overwrites Aurora's pixmaps on purpose. The bug an earlier version of
+# this recipe had was different: one 1008x1048 full-colour PNG was copied onto
+# *every* name in the set, symbolic icons included, so the app menu and the task
+# manager drew large opaque squares. These copies are rendered per slot instead
+# - a 248px mark for the 256px system logo, a 192px one inside the SVG icons,
+# an 81px one beside the wordmark in the 400x100 banner - so a colour mark sits
+# where a colour mark belongs.
 #
 # The auroralogo-*, distributor-logo and start-here names are one symlink chain;
 # the two files the chain ends at are patched here, which covers all of it. The
 # pride variants are real files and are patched too, so no Aurora logo is left
-# anywhere in the theme, but note that the Borealis mark is not a pride gradient.
+# anywhere in the theme.
 modules:
   - type: files
     files:
       # The mark os-release names as the image's LOGO (Settings -> About).
-      - source: branding/borealis-logo.png
-        destination: /usr/share/pixmaps/borealis-logo.png
-      # The plymouth spinner watermark: the only pre-rendered copy of the
-      # artwork in the boot path, at the size the theme draws it.
+      - source: branding/floatpie-logo.png
+        destination: /usr/share/pixmaps/floatpie-logo.png
+      # The stock spinner theme's watermark, kept as a fallback for anything
+      # that still asks for the spinner theme instead of the Floatpie splash.
       - source: branding/plymouth-watermark.png
         destination: /usr/share/plymouth/themes/spinner/watermark.png
       - source: branding/plymouth-watermark.png
@@ -69,15 +71,13 @@ modules:
         destination: /usr/share/plasma/look-and-feel/dev.getaurora.aurora.desktop/contents/splash/images/aurora_logo.svgz
       # The light variant is a look-and-feel package of its own, with its own
       # splash theme, and its aurora_logo.svgz is a small hand-drawn vector
-      # rather than a copy of the dark one: without this line "Aurora Light"
-      # still boots with Aurora's mark on the splash.
+      # rather than a copy of the dark one.
       - source: branding/plasma-splash-logo.svgz
         destination: /usr/share/plasma/look-and-feel/dev.getaurora.auroralight.desktop/contents/splash/images/aurora_logo.svgz
       # The Global Theme picker draws preview.png as a theme's thumbnail and
       # fullscreenpreview.jpg as the big one. Both are Aurora's own screenshots,
       # and the app launcher in the panel corner of them is the Aurora mark, so
-      # these are the same screenshots with the Borealis mark in that slot - the
-      # wallpaper, the menus and the rest of Aurora's desktop are untouched.
+      # these are the same screenshots with the Floatpie mark in that slot.
       # splash.png is the splash thumbnail, for both variants: the light package
       # symlinks it to the dark one, so one file covers both.
       - source: branding/previews/preview-dark.png

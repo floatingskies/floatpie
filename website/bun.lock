@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "borealis-web",
+      "name": "floatpie-web",
       "dependencies": {
         "next": "^16.0.10",
         "react": "^19.0.0",

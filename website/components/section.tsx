@@ -20,8 +20,8 @@ export function Section({
     <section id={id} className={cn("border-t border-white/5 py-20 md:py-24", className)}>
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-borealis-cyan shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-borealis-cyan">
+          <span className="h-1.5 w-1.5 rounded-full bg-floatpie-cyan shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-floatpie-cyan">
             {eyebrow}
           </p>
         </div>

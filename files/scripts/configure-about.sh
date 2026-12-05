@@ -21,10 +21,10 @@ fi
 install -d -m 755 /etc/xdg
 cat >/etc/xdg/kcm-about-distrorc <<EOF
 [General]
-Name=Borealis
+Name=Floatpie
 Version=${VERSION_ID}
 LogoPath=/usr/share/pixmaps/system-logo.png
-Website=https://github.com/floatingskies/borealis
+Website=https://github.com/floatingskies/floatpie
 EOF
 
-echo "configure-about: About this System shows Borealis ${VERSION_ID}"
+echo "configure-about: About this System shows Floatpie ${VERSION_ID}"

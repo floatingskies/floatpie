@@ -50,13 +50,13 @@ fi
 
 # applesmc and bcm5974 drive the fans, the backlight and the trackpad; loading
 # them explicitly keeps the machine usable even when udev misses them.
-cat >/etc/modules-load.d/borealis-macbook.conf <<'EOF'
+cat >/etc/modules-load.d/floatpie-macbook.conf <<'EOF'
 applesmc
 bcm5974
 EOF
 
 # The codec clicks and pops on these machines when it is power saved.
-cat >/etc/modprobe.d/borealis-macbook.conf <<'EOF'
+cat >/etc/modprobe.d/floatpie-macbook.conf <<'EOF'
 options snd_hda_intel power_save=0
 EOF
 

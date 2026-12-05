@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Floatpie"
+      }
+    ],
+    "Description": "Pixel-art desktop: forest palette, square frames, 8-bit splash",
+    "Id": "org.floatpie.pixel.desktop",
+    "License": "MIT",
+    "Name": "Floatpie Pixel",
+    "Version": "1.0"
+  },
+  "X-Plasma-APIVersion": "2"
+}

@@ -4,7 +4,7 @@ set -euo pipefail
 # Runs at build time, after the wallpapers are in the image.
 #
 # Job 1: point the login screen at the same wallpaper the first session gets.
-# Job 2: register the Borealis collection with Plasma's wallpaper picker and
+# Job 2: register the Floatpie collection with Plasma's wallpaper picker and
 #        add the one-shot entry that applies the wallpaper to a new user once.
 #
 # The login screen is what this script used to get wrong. The old version
@@ -16,7 +16,7 @@ set -euo pipefail
 # file, so every setting Fedora ships survives.
 
 wallpaper_name="${UBLUE_WALLPAPER:?UBLUE_WALLPAPER env var is required}"
-wallpaper_dir=/usr/share/backgrounds/Borealis
+wallpaper_dir=/usr/share/backgrounds/Floatpie
 
 wallpaper="$(find "$wallpaper_dir" -maxdepth 1 -type f -iname "$wallpaper_name" -print -quit)"
 if [[ -z "$wallpaper" ]]; then
@@ -27,7 +27,7 @@ fi
 # Plasma only lists wallpapers that are packaged as
 # /usr/share/wallpapers/<Collection>/<Id>/ with a metadata.json, so one package
 # is generated per image instead of dumping loose files into the picker.
-"$(dirname "${BASH_SOURCE[0]}")/register-plasma-wallpapers.sh" "$wallpaper_dir" borealis
+"$(dirname "${BASH_SOURCE[0]}")/register-plasma-wallpapers.sh" "$wallpaper_dir" floatpie
 
 # One KConfig snippet, used for both the drop-in and the fallback append. The
 # greeter runs as the plasmalogin user before anybody logs in, so it reads the
@@ -42,11 +42,11 @@ greeter_config="$(
 )"
 
 # Marks the append below so a rebuild never stacks a second copy.
-marker='# Borealis login wallpaper (drop-in is authoritative, this is the fallback)'
+marker='# Floatpie login wallpaper (drop-in is authoritative, this is the fallback)'
 
 if [[ -f /etc/plasmalogin.conf || -d /usr/lib/plasmalogin ]]; then
     install -d -m 755 /etc/plasmalogin.conf.d
-    printf '%s\n' "$greeter_config" > /etc/plasmalogin.conf.d/60-borealis-wallpaper.conf
+    printf '%s\n' "$greeter_config" > /etc/plasmalogin.conf.d/60-floatpie-wallpaper.conf
 
     # Releases that ignore the drop-in directory still read the main file.
     # Appending (never truncating) keeps the packaged greeter theme and
@@ -61,14 +61,14 @@ fi
 # First login only: Plasma has no system-wide default wallpaper key, so a
 # one-shot autostart entry applies it and drops a marker in the user's config
 # directory. A wallpaper the user picks afterwards stays picked.
-install -d -m 755 /usr/libexec/borealis
-chmod 755 /usr/libexec/borealis/first-login-wallpaper.sh
-cat >/etc/xdg/autostart/borealis-wallpaper.desktop <<EOF
+install -d -m 755 /usr/libexec/floatpie
+chmod 755 /usr/libexec/floatpie/first-login-wallpaper.sh
+cat >/etc/xdg/autostart/floatpie-wallpaper.desktop <<EOF
 [Desktop Entry]
 Type=Application
-Name=Borealis default wallpaper
-Comment=Apply the Borealis wallpaper on the first Plasma login, then never again
-Exec=/usr/libexec/borealis/first-login-wallpaper.sh $wallpaper
+Name=Floatpie default wallpaper
+Comment=Apply the Floatpie wallpaper on the first Plasma login, then never again
+Exec=/usr/libexec/floatpie/first-login-wallpaper.sh $wallpaper
 X-KDE-autostart-phase=2
 OnlyShowIn=KDE;
 NoDisplay=true

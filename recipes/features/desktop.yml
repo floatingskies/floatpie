@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/module-stage-list-v1.json
 # The Plasma side of the desk: the login screen, the wallpaper picker entries,
-# the one-shot first-login wallpaper, and the two boot-time repairs the login
+# the one-shot first-login wallpaper, and the boot-time repairs the login
 # manager needs on a bootc image.
 #
 # This feature is one script because the login screen and the wallpaper read the
@@ -20,9 +20,9 @@ modules:
   - type: script
     env:
       # Single source of truth for the default wallpaper. The file lives in
-      # files/system/usr/share/backgrounds/Borealis/ (shipped by
+      # files/system/usr/share/backgrounds/Floatpie/ (shipped by
       # system-files.yml), and both the greeter and the first session use it.
-      UBLUE_WALLPAPER: borealis-snow-forest.jpg
+      UBLUE_WALLPAPER: floatpie-sunset-hills.jpg
     scripts:
       - configure-plasma.sh
 
@@ -31,12 +31,12 @@ modules:
   # interactive shell instead, and fastfetch refuses to start it otherwise.
   - type: script
     snippets:
-      - "chmod 755 /usr/libexec/borealis/greeter-shadow.sh"
-      - "chmod 755 /usr/libexec/borealis/plasma-setup-off.sh"
-      - "chmod 755 /usr/libexec/borealis/image-info.sh"
+      - "chmod 755 /usr/libexec/floatpie/greeter-shadow.sh"
+      - "chmod 755 /usr/libexec/floatpie/plasma-setup-off.sh"
+      - "chmod 755 /usr/libexec/floatpie/image-info.sh"
 
   - type: systemd
     system:
       enabled:
-        - borealis-greeter-shadow.service
-        - borealis-plasma-setup-off.service
+        - floatpie-greeter-shadow.service
+        - floatpie-plasma-setup-off.service

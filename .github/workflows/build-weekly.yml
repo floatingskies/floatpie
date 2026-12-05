@@ -32,7 +32,7 @@ jobs:
       matrix:
         recipe:
           # !! Add your recipes here
-          - borealis-stable.yml
+          - floatpie-stable.yml
     steps:
        # the build is fully handled by the reusable github action
       - name: Build Custom Image
@@ -64,5 +64,5 @@ jobs:
       attestations: write
     uses: ./.github/workflows/build-iso.yml
     with:
-      releases: '[{"name":"borealis","tag":"stable","slug":"stable","label":"Borealis Stable","latest":true}]'
+      releases: '[{"name":"floatpie","tag":"stable","slug":"stable","label":"Floatpie Stable","latest":true}]'
     secrets: inherit

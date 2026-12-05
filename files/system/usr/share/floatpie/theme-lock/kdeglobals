@@ -1,0 +1,28 @@
+# Floatpie: the pixel theme is the image's identity, not a suggestion.
+#
+# The [$i] suffix marks a group immutable for KConfig, so System Settings shows
+# these entries greyed out and `plasma-apply-lookandfeel` cannot write over
+# them. `ujust floatpie-theme-unlock` moves these files away if you would
+# rather have Breeze back.
+[General][$i]
+ColorScheme=Floatpie
+font=Pixeloid Sans,10,-1,5,50,0,0,0,0,0
+fixed=Pixeloid Mono,10,-1,5,50,0,0,0,0,0
+menuFont=Pixeloid Sans,10,-1,5,50,0,0,0,0,0
+toolBarFont=Pixeloid Sans,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=Pixeloid Sans,8,-1,5,50,0,0,0,0,0
+
+[KDE][$i]
+LookAndFeelPackage=org.floatpie.pixel.desktop
+widgetStyle=Breeze
+AnimationDurationFactor=0
+
+[Icons][$i]
+Theme=Floatpie
+
+[WM][$i]
+activeFont=Pixeloid Sans Bold,10,-1,5,50,0,0,0,0,0
+inactiveFont=Pixeloid Sans,10,-1,5,50,0,0,0,0,0
+
+[Sounds]
+Theme=Floatpie

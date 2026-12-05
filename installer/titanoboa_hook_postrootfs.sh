@@ -41,9 +41,9 @@ SECUREBOOT_DOC_URL_QR="/usr/share/ublue-os/secure_boot_qr.png"
 : ${VARIANT_ID:=$ID}
 
 if [[ -n "${VERSION_CODENAME:-}" ]]; then
-    echo "borealis release $VERSION_ID ($VERSION_CODENAME)" >/etc/system-release
+    echo "floatpie release $VERSION_ID ($VERSION_CODENAME)" >/etc/system-release
 else
-    echo "borealis release $VERSION_ID" >/etc/system-release
+    echo "floatpie release $VERSION_ID" >/etc/system-release
 fi
 
 # Secureboot Key Fetch
@@ -102,7 +102,7 @@ if [[ -z \$xboot_dev ]]; then
   echo "ERROR: xboot_dev not found"
   exit 1
 fi
-e2label "\$xboot_dev" "borealis_xboot"
+e2label "\$xboot_dev" "floatpie_xboot"
 %end
 
 # Open a dialog with the installation logs

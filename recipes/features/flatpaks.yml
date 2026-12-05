@@ -4,7 +4,7 @@
 # flatpak-preinstall.service. Aurora uses the same mechanism for Bazaar, so
 # there is no custom installer, no stamp file and no extra systemd unit here.
 #
-# The list is files/system/usr/share/flatpak/preinstall.d/borealis.preinstall.
+# The list is files/system/usr/share/flatpak/preinstall.d/floatpie.preinstall.
 # Nothing is baked into the image or the ISO, the apps update normally, and a
 # user who uninstalls one is not given it back.
 modules:

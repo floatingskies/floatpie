@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Floatpie pixel theme: flat square scrollbar slider. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="16" height="48" viewBox="0 0 16 48">
+  <g id="slider"><rect x="0" y="0" width="16" height="48" fill="#cdcdcd"/><rect x="4" y="0" width="8" height="48" fill="#56707F"/></g>
+  <g id="mouseover-slider"><rect x="0" y="0" width="16" height="48" fill="#cdcdcd"/><rect x="4" y="0" width="8" height="48" fill="#6E8CA0"/></g>
+  <g id="sunken-slider"><rect x="0" y="0" width="16" height="48" fill="#cdcdcd"/><rect x="4" y="0" width="8" height="48" fill="#6E8CA0"/></g>
+</svg>

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/module-stage-list-v1.json
 # Cosign policy, plus everything under files/system/ copied verbatim into the
 # image root: the Plasma defaults in /etc/xdg, the /etc/skel skeleton, the
-# Borealis wallpapers, the sound theme, the default Flatpaks and the helper
+# Floatpie wallpapers, the sound theme, the default Flatpaks and the helper
 # that applies the wallpaper on first login. The tweaks this image is built on
 # live here too - zram, earlyoom, the sysctl and journald caps, the module
 # blacklist and the uupd config - and features/low-end.yml and
@@ -14,8 +14,8 @@
 #                                    this image has to own to be a different
 #                                    distro
 #   the login banner hooks           an empty profile.d hook and fish greeting,
-#                                    because Borealis shows no MOTD
-#   the fastfetch config             Aurora's file with the Borealis ANSI mark
+#                                    because Floatpie shows no MOTD
+#   the fastfetch config             Aurora's file with the Floatpie ANSI mark
 #                                    as its logo
 #
 # Overriding what Aurora owns from this overlay is how this image drifted away

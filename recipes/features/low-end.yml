@@ -51,6 +51,13 @@ modules:
         # uupd handle updates, so this timer only writes to a layer that is
         # thrown away.
         - dnf-makecache.timer
+        # Boot waits that buy nothing on a games machine: nothing in the image
+        # needs the network to be "online" before the greeter, the machine has
+        # no modem, and PackageKit is not the update path here (rpm-ostree is).
+        - NetworkManager-wait-online.service
+        - ModemManager.service
+        - packagekit.service
+        - packagekit-offline-update.service
       masked:
         - systemd-oomd.service
         - systemd-oomd.socket

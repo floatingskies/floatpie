@@ -1,0 +1,12 @@
+# Floatpie: square pixel window decoration.
+#
+# AllowTearing is the one compositing default that matters for games; the
+# decoration is locked so the desktop cannot fall back to Breeze's rounded
+# titlebars.
+[Compositing]
+AllowTearing=true
+
+[org.kde.kdecoration2][$i]
+library=org.kde.kwin.aurorae
+theme=Floatpie
+borderSize=Normal

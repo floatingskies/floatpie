@@ -1,12 +1,12 @@
 #!/usr/bin/bash
 set -euo pipefail
 
-# Rewrites /usr/lib/os-release so the OS identifies itself as Borealis
+# Rewrites /usr/lib/os-release so the OS identifies itself as Floatpie
 # everywhere: Settings -> About, the live-ISO installer branding, CPE_NAME,
 # DEFAULT_HOSTNAME and so on. The output follows the same structure Universal
 # Blue's Aurora uses.
 #
-# The flavor is always Borealis; the fields that describe the underlying OS
+# The flavor is always Floatpie; the fields that describe the underlying OS
 # (VERSION_ID, VERSION_CODENAME, VARIANT, SUPPORT_END, ...) are preserved from
 # the base image, which keeps this file correct when the recipes move between
 # Fedora releases.
@@ -34,17 +34,17 @@ BASE_VARIANT="$(get_kv VARIANT)"
 BASE_VARIANT_ID="$(get_kv VARIANT_ID)"
 BASE_SUPPORT_END="$(get_kv SUPPORT_END)"
 
-IMAGE_NAME="${IMAGE_NAME:-Borealis}"
-IMAGE_ID="${IMAGE_ID:-borealis}"
+IMAGE_NAME="${IMAGE_NAME:-Floatpie}"
+IMAGE_ID="${IMAGE_ID:-floatpie}"
 # The pixmap installed by the branding feature: /usr/share/pixmaps/<LOGO>.png.
-IMAGE_LOGO="${IMAGE_LOGO:-borealis-logo}"
-IMAGE_HOSTNAME="${IMAGE_HOSTNAME:-borealis}"
+IMAGE_LOGO="${IMAGE_LOGO:-floatpie-logo}"
+IMAGE_HOSTNAME="${IMAGE_HOSTNAME:-floatpie}"
 
 RELEASE_TYPE="${RELEASE_TYPE:-stable}"
-IMAGE_HOME_URL="${IMAGE_HOME_URL:-https://github.com/floatingskies/borealis}"
-IMAGE_DOCUMENTATION_URL="${IMAGE_DOCUMENTATION_URL:-https://github.com/floatingskies/borealis#readme}"
-IMAGE_SUPPORT_URL="${IMAGE_SUPPORT_URL:-https://github.com/floatingskies/borealis/issues}"
-IMAGE_BUG_REPORT_URL="${IMAGE_BUG_REPORT_URL:-https://github.com/floatingskies/borealis/issues}"
+IMAGE_HOME_URL="${IMAGE_HOME_URL:-https://github.com/floatingskies/floatpie}"
+IMAGE_DOCUMENTATION_URL="${IMAGE_DOCUMENTATION_URL:-https://github.com/floatingskies/floatpie#readme}"
+IMAGE_SUPPORT_URL="${IMAGE_SUPPORT_URL:-https://github.com/floatingskies/floatpie/issues}"
+IMAGE_BUG_REPORT_URL="${IMAGE_BUG_REPORT_URL:-https://github.com/floatingskies/floatpie/issues}"
 
 # Aurora-style build stamp: <channel>-<v>.YYYYMMDD.1
 VERSION="$RELEASE_TYPE-$BASE_VERSION_ID.$(date -u +%Y%m%d).1"

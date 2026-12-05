@@ -7,7 +7,7 @@ export function Install() {
       id="install"
       eyebrow="Install"
       title="One command, or one USB stick"
-      lede="Borealis is a bootable container. If you already run a Fedora Atomic desktop you can rebase into it in place; otherwise boot the live ISO and install it like any other Fedora."
+      lede="Floatpie is a bootable container. If you already run a Fedora Atomic desktop you can rebase into it in place; otherwise boot the live ISO and install it like any other Fedora."
     >
       <div className="grid gap-4 lg:grid-cols-2">
         <article className="min-w-0 rounded-2xl border border-line bg-surface/60 p-6">
@@ -16,9 +16,9 @@ export function Install() {
             Works from Kinoite, Aurora or Bazzite. Rebasing replaces the system image
             and leaves <span className="font-mono text-white/80">/home</span> alone.
           </p>
-          <pre className="mt-5 overflow-x-auto rounded-xl border border-line bg-ink/80 p-4 font-mono text-[12.5px] leading-relaxed text-borealis-cyan">
+          <pre className="mt-5 overflow-x-auto rounded-xl border border-line bg-ink/80 p-4 font-mono text-[12.5px] leading-relaxed text-floatpie-cyan">
             <code>{`sudo bootc switch \\
-  ghcr.io/floatingskies/borealis:latest \\
+  ghcr.io/floatingskies/floatpie:latest \\
   --enforce-container-sigpolicy
 systemctl reboot`}</code>
           </pre>
@@ -39,14 +39,14 @@ systemctl reboot`}</code>
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <a
-              href="https://github.com/floatingskies/borealis/releases"
+              href="https://github.com/floatingskies/floatpie/releases"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white/85"
             >
               <DownloadIcon className="h-4 w-4" />
               Download the ISO
             </a>
             <a
-              href="https://github.com/floatingskies/borealis#building-locally"
+              href="https://github.com/floatingskies/floatpie#building-locally"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/25"
             >
               Build it yourself
