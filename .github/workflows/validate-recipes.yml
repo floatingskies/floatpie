@@ -154,11 +154,15 @@ jobs:
           # Every shell file the recipes run must parse, and shellcheck catches
           # the unquoted variables that would otherwise only show up live.
           mapfile -t scripts < <(find files -type f -name '*.sh' | sort)
+          # The icon themes ship their own upstream helper scripts; they are
+          # vendored, not ours, and shellchecking them only produces noise. They
+          # still get the syntax check above.
+          mapfile -t ours < <(find files -type f -name '*.sh' -not -path '*/icons/*' | sort)
           ((${#scripts[@]} > 0)) || { echo "::error::No scripts found"; exit 1; }
 
           for script in "${scripts[@]}"; do
             bash -n "$script"
           done
 
-          shellcheck -S warning "${scripts[@]}"
+          shellcheck -S warning "${ours[@]}"
           echo "Shell syntax and shellcheck passed."

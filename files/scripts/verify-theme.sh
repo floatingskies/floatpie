@@ -120,8 +120,23 @@ for name in $panel_icons; do
     [[ $resolved -eq 1 ]] || fail "panel/config icon $name resolves nowhere"
 done
 
-# Fonts: Plasma resolves these by family name out of /usr/share/fonts.
-fc-list --format='%{family}\n' | grep -qx 'Pixeloid Sans' || fail "Pixeloid Sans is not visible to fontconfig"
+# Fonts: Plasma resolves these by family name out of /usr/share/fonts. Refresh
+# the cache first: the family name is what the theme's KConfig files ask for, so
+# a cache that was built before the fonts landed would be a silent fallback to
+# Noto instead of an error.
+fc-cache -f /usr/share/fonts/floatpie >/dev/null 2>&1 || true
+if ! fc-list --format='%{family}\n' 2>/dev/null | grep -qx 'Pixeloid Sans'; then
+    {
+        echo "verify-theme: fonts are in the image but fontconfig does not list them"
+        ls -l /usr/share/fonts/floatpie/pixeloid 2>&1 | head -8
+        fc-scan --format='%{file} => %{family}\n' /usr/share/fonts/floatpie/pixeloid/*.ttf 2>&1 | head -8
+        echo "fontconfig families:"
+        fc-list --format='%{family}\n' 2>&1 | sort -u | head -20
+        echo "fc-cache output:"
+        fc-cache -fv /usr/share/fonts/floatpie 2>&1 | tail -4
+    } >&2
+    fail "Pixeloid Sans is not visible to fontconfig"
+fi
 fc-list --format='%{family}\n' | grep -qx 'Pixeloid Mono' || fail "Pixeloid Mono is not visible to fontconfig"
 
 echo "verify-theme: Floatpie theme intact"
