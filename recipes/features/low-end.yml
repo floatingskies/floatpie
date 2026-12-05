@@ -52,12 +52,11 @@ modules:
         # thrown away.
         - dnf-makecache.timer
         # Boot waits that buy nothing on a games machine: nothing in the image
-        # needs the network to be "online" before the greeter, the machine has
-        # no modem, and PackageKit is not the update path here (rpm-ostree is).
+        # needs the network to be "online" before the greeter and the machine
+        # has no modem. PackageKit is not installed on this base at all, so
+        # there is no unit to disable for it.
         - NetworkManager-wait-online.service
         - ModemManager.service
-        - packagekit.service
-        - packagekit-offline-update.service
       masked:
         - systemd-oomd.service
         - systemd-oomd.socket
