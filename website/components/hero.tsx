@@ -15,7 +15,7 @@ export function Hero() {
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 pb-14 pt-16 text-center sm:px-6 md:pb-20 md:pt-24">
         <img
           src={asset("/brand/logo.png")}
-          alt="Floatpie: the green pixel-art slime mascot"
+          alt="Floatpie: the rainbow pixel-art slime mascot"
           width={462}
           height={480}
           className="h-36 w-auto drop-shadow-[0_0_80px_rgba(109,74,255,0.55)] md:h-52"
