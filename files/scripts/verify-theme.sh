@@ -124,19 +124,23 @@ done
 # the cache first: the family name is what the theme's KConfig files ask for, so
 # a cache that was built before the fonts landed would be a silent fallback to
 # Noto instead of an error.
+#
+# The list is captured once and matched with a here-string. Piping fc-list into
+# `grep -qx` reports the pipeline as 141 - grep exits on the first match, fc-list
+# is killed by SIGPIPE - and `set -o pipefail` turns that into a failed check
+# even when the font is right there in the list.
 fc-cache -f /usr/share/fonts/floatpie >/dev/null 2>&1 || true
-if ! fc-list --format='%{family}\n' 2>/dev/null | grep -qx 'Pixeloid Sans'; then
+families="$(fc-list --format='%{family}\n' 2>/dev/null || true)"
+for family in 'Pixeloid Sans' 'Pixeloid Mono'; do
+    grep -qxF "$family" <<<"$families" && continue
     {
-        echo "verify-theme: fonts are in the image but fontconfig does not list them"
+        echo "verify-theme: $family is not visible to fontconfig"
         ls -l /usr/share/fonts/floatpie/pixeloid 2>&1 | head -8
         fc-scan --format='%{file} => %{family}\n' /usr/share/fonts/floatpie/pixeloid/*.ttf 2>&1 | head -8
         echo "fontconfig families:"
-        fc-list --format='%{family}\n' 2>&1 | sort -u | head -20
-        echo "fc-cache output:"
-        fc-cache -fv /usr/share/fonts/floatpie 2>&1 | tail -4
+        printf '%s\n' "$families" | sort -u | grep -i pixeloid || echo "(no Pixeloid family listed)"
     } >&2
-    fail "Pixeloid Sans is not visible to fontconfig"
-fi
-fc-list --format='%{family}\n' | grep -qx 'Pixeloid Mono' || fail "Pixeloid Mono is not visible to fontconfig"
+    fail "$family is not visible to fontconfig"
+done
 
 echo "verify-theme: Floatpie theme intact"
