@@ -3,18 +3,18 @@ const stack = [
   "EmulationStation-DE",
   "RetroDECK",
   "libretro cores",
+  "~/ROMs",
   "Input Remapper",
   "AntiMicroX",
   "game-devices-udev",
   "kmod-xone",
-  "HDMI-CEC",
-  "~/ROMs",
+  "libcec",
+  "flatpak preinstall",
   "Plasma 6",
   "Floatpie theme",
   "Pixeloid",
   "Pixora icons",
   "19 mascots",
-  "Flatpak",
   "bootc",
   "BlueBuild",
   "cosign",
@@ -31,18 +31,18 @@ const dots = [
 
 export function StackStrip() {
   return (
-    <div id="stack" className="scroll-mt-28 border-y border-white/5 bg-surface/50">
+    <div id="stack" className="scroll-mt-24 border-b-[3px] border-line bg-surface/70">
       <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-6">
-        <p className="text-center text-[11px] uppercase tracking-[0.22em] text-fog/70">
+        <p className="text-center font-mono text-[9px] uppercase tracking-[0.24em] text-fog/70">
           In the image, or installed by it on first boot
         </p>
         <ul className="mt-5 flex flex-wrap justify-center gap-2">
           {stack.map((name, index) => (
             <li
               key={name}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.04] px-3.5 py-1.5 font-mono text-[12px] text-fog transition-colors hover:border-white/20 hover:text-white"
+              className="inline-flex items-center gap-2 border-2 border-line bg-ink px-2.5 py-1 font-mono text-[10px] text-fog transition-colors hover:border-floatpie-cyan/70 hover:text-white"
             >
-              <span className={`h-1.5 w-1.5 rounded-full ${dots[index % dots.length]}`} />
+              <span className={`h-1.5 w-1.5 ${dots[index % dots.length]}`} />
               {name}
             </li>
           ))}

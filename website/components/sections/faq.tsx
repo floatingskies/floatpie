@@ -4,11 +4,15 @@ import { Section } from "@/components/section";
 const questions = [
   {
     q: "Is this Bazzite?",
-    a: "It is the Bazzite idea applied to a retrogaming machine on Aurora's base: the emulators and the controller support belong in the image, not in a tutorial. Bazzite ships its own kernel, Steam and a Gaming Mode session for modern PC games; Floatpie keeps Aurora's kernel, Plasma and tooling and aims at emulation instead.",
+    a: "It is the Bazzite idea applied to a retrogaming machine on Aurora's base: the emulators, the ROM folders and the controller support belong in the image, not in a tutorial. Bazzite ships its own kernel, Steam and a Gaming Mode session for modern PC games; Floatpie keeps Aurora's kernel, Plasma and tooling and aims at emulation instead.",
   },
   {
     q: "Does Steam work on it?",
     a: "Not out of the box, and by design: there is no Steam, Lutris, Gamescope, MangoHud or Gamemode in the image. If you want Steam as well, install it as a Flatpak (`flatpak install flathub com.valvesoftware.Steam`). For a machine that boots straight into Steam, use Bazzite.",
+  },
+  {
+    q: "How do the emulators get installed?",
+    a: "Through flatpak's own preinstall list, read on first boot by flatpak-preinstall.service: RetroArch, EmulationStation-DE, RetroDECK, Flatseal and Warehouse. Nothing is baked into the image or the live ISO, they update like any other app, and a front-end you uninstall is not handed back to you.",
   },
   {
     q: "How do updates work?",
@@ -16,11 +20,11 @@ const questions = [
   },
   {
     q: "Where do my ROMs go?",
-    a: "In ~/ROMs/<system>, one folder per system, named the way EmulationStation-DE names it: nes, snes, gba, psx, and so on. The folders are created for every new account, and RetroDECK uses the same directory. Nothing in the image ships or downloads games.",
+    a: "In ~/ROMs/<system>, one folder per system, named the way EmulationStation-DE names it: nes, snes, gba, psx, and so on. Sixteen folders are created for every new account and all three front-ends scan them. An older account can create the same names with `mkdir -p ~/ROMs`. Nothing in the image ships or downloads games.",
   },
   {
     q: "Do I need a Vulkan-capable GPU?",
-    a: "RetroDECK does, by design. RetroArch and EmulationStation-DE do not: if the machine has no Vulkan driver at all, Floatpie rewrites RetroArch's video driver to OpenGL once, on first login, and leaves the rest of your config alone.",
+    a: "RetroDECK does, by design. RetroArch and EmulationStation-DE do not: if the machine has no Vulkan driver at all, Floatpie rewrites RetroArch's video driver to OpenGL once, on first login, and leaves the rest of your RetroArch config alone.",
   },
   {
     q: "Do my settings survive a rebase?",
@@ -36,7 +40,7 @@ const questions = [
   },
   {
     q: "Is it slow on old hardware?",
-    a: "The image is tuned for the opposite: Baloo file indexing is off, Plasma animations are instant, KWin's blur, contrast and window-open effects are off, NetworkManager-wait-online, ModemManager, PackageKit and cups-browsed are disabled, zram and earlyoom are configured, and tuned is the power engine. ujust floatpie-performance re-applies the per-user profile, and floatpie-performance-reset removes it.",
+    a: "The image is tuned for the opposite: Baloo file indexing is off, Plasma animations are instant, KWin's blur, contrast and window-open effects are off, NetworkManager-wait-online, ModemManager and cups-browsed are disabled, zram and earlyoom are configured, and tuned is the power engine. ujust floatpie-performance re-applies the per-user profile, and floatpie-performance-reset removes it.",
   },
   {
     q: "Why did my login screen go black before?",
@@ -50,19 +54,17 @@ const questions = [
 
 export function Faq() {
   return (
-    <Section
-      id="faq"
-      eyebrow="FAQ"
-      title="Questions worth answering once"
-    >
-      <div className="divide-y divide-white/5 overflow-hidden rounded-2xl border border-line bg-surface/40">
+    <Section id="faq" eyebrow="FAQ" title="Questions worth answering once">
+      <div className="border-[3px] border-line bg-surface">
         {questions.map((question) => (
-          <details key={question.q} className="group px-6 py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium marker:hidden">
+          <details key={question.q} className="group border-b-2 border-line last:border-b-0">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-mono text-[11px] uppercase tracking-[0.06em] text-white marker:hidden hover:text-floatpie-cyan">
               {question.q}
               <PlusIcon className="h-4 w-4 shrink-0 text-fog transition-transform group-open:rotate-45" />
             </summary>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-fog">{question.a}</p>
+            <p className="max-w-3xl px-5 pb-5 text-base leading-relaxed text-fog">
+              {question.a}
+            </p>
           </details>
         ))}
       </div>

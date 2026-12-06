@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Press_Start_2P, Silkscreen, VT323 } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { SiteHeader } from "@/components/site-header";
 import { asset } from "@/lib/asset";
 import "./globals.css";
 
-const geistSans = Geist({
+// The desktop's pixel faces, in the three roles the site needs them: titles,
+// labels and commands, and running text.
+const pressStart = Press_Start_2P({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-pressstart",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const silkscreen = Silkscreen({
+  weight: ["400", "700"],
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-silkscreen",
+  display: "swap",
+});
+
+const vt323 = VT323({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-vt323",
   display: "swap",
 });
 
@@ -23,7 +34,7 @@ const siteUrl = new URL(process.env.SITE_URL ?? "https://floatingskies.github.io
 
 const title = "Floatpie - a retrogaming desk in pixel-art KDE Plasma";
 const description =
-  "A retrogaming desk on Aurora's base: RetroArch, EmulationStation-DE and RetroDECK install on first boot, controllers work out of the box, and the desktop is a locked pixel-art Plasma 6 with its own icon theme, fonts and a mascot in nineteen colours.";
+  "A retrogaming desk on Aurora's base: RetroArch, EmulationStation-DE and RetroDECK install on first boot, ~/ROMs is ready, pads and HDMI-CEC work, old machines get an OpenGL fallback, and the desktop is a locked pixel-art Plasma 6 with its own theme, icon set, fonts and nineteen mascots.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -51,8 +62,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="min-h-dvh font-sans antialiased">
+    <html
+      lang="en"
+      className={`${pressStart.variable} ${silkscreen.variable} ${vt323.variable}`}
+    >
+      <body className="min-h-dvh font-sans">
         <SiteHeader />
         {children}
         <Footer />

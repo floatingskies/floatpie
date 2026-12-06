@@ -2,33 +2,32 @@ import { GithubIcon } from "@/components/icons";
 import { asset } from "@/lib/asset";
 
 const links = [
-  { href: "#stack", label: "Stack" },
+  { href: "#games", label: "Games" },
   { href: "#desktop", label: "Desktop" },
-  { href: "#art", label: "Art" },
+  { href: "#kit", label: "Kit" },
+  { href: "#cheats", label: "Cheats" },
   { href: "#install", label: "Install" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 rounded-2xl border border-white/10 bg-ink/75 px-3 shadow-lg shadow-black/20 backdrop-blur-xl sm:px-4">
+    <header className="sticky top-0 z-50 border-b-[3px] border-line bg-ink/95 backdrop-blur">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="rounded-xl bg-gradient-to-br from-floatpie-violet/40 to-floatpie-cyan/30 p-px">
-            <img
-              src={asset("/brand/mark.png")}
-              alt=""
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-[11px] bg-ink/80 p-0.5"
-            />
+          <img src={asset("/brand/mark.png")} alt="" width={32} height={32} className="h-9 w-9" />
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-white">
+            Floatpie
           </span>
-          <span className="text-sm font-semibold uppercase tracking-[0.22em]">Floatpie</span>
         </a>
 
-        <nav className="hidden items-center gap-7 text-sm text-fog md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="transition-colors hover:text-white">
+            <a
+              key={link.href}
+              href={link.href}
+              className="font-mono text-[10px] uppercase tracking-[0.16em] text-fog transition-colors hover:text-floatpie-cyan"
+            >
               {link.label}
             </a>
           ))}
@@ -38,14 +37,14 @@ export function SiteHeader() {
           <a
             href="https://github.com/floatingskies/floatpie"
             aria-label="Floatpie on GitHub"
-            className="inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm text-fog transition-colors hover:border-white/25 hover:text-white"
+            className="inline-flex items-center gap-2 border-[3px] border-line px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-fog transition-colors hover:border-white/30 hover:text-white"
           >
             <GithubIcon className="h-4 w-4" />
-            <span className="hidden sm:inline">GitHub</span>
+            <span className="hidden sm:inline">Source</span>
           </a>
           <a
             href="#install"
-            className="rounded-xl bg-gradient-to-r from-floatpie-violet to-floatpie-cyan px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-floatpie-violet/25 transition-transform hover:scale-[1.02]"
+            className="border-[3px] border-floatpie-violet bg-floatpie-violet px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-floatpie-pink hover:border-floatpie-pink"
           >
             Get it
           </a>

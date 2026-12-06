@@ -11,32 +11,28 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-8 border-t border-white/5 bg-surface/40">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-floatpie-violet/60 to-transparent"
-      />
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-14 sm:px-6 md:flex-row md:items-start md:justify-between">
+    <footer className="border-t-[3px] border-line bg-surface/60">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-12 sm:px-6 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <div className="flex items-center gap-2.5">
             <img src={asset("/brand/mark.png")} alt="" width={28} height={28} className="h-7 w-7" />
-            <span className="text-sm font-semibold uppercase tracking-[0.22em]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-white">
               Floatpie
             </span>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-fog">
+          <p className="mt-4 text-base leading-relaxed text-fog">
             A personal remix of Aurora DX, built with BlueBuild and signed with cosign.
             An unofficial project, not affiliated with Universal Blue, KDE or the Fedora
             Project.
           </p>
         </div>
 
-        <nav aria-label="Elsewhere" className="flex flex-col gap-2 text-sm">
+        <nav aria-label="Elsewhere" className="flex flex-col gap-2">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-fog transition-colors hover:text-white"
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog transition-colors hover:text-floatpie-cyan"
             >
               {link.label}
             </a>
@@ -45,15 +41,14 @@ export function Footer() {
 
         <a
           href="https://github.com/floatingskies/floatpie"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line text-fog transition-colors hover:border-floatpie-cyan/50 hover:text-white"
+          className="inline-flex h-11 w-11 items-center justify-center border-[3px] border-line text-fog transition-colors hover:border-floatpie-cyan hover:text-white"
           aria-label="Floatpie on GitHub"
         >
           <GithubIcon />
         </a>
       </div>
-      <div className="border-t border-white/5 px-5 py-5 text-center text-xs text-fog/60 sm:px-6">
-        MIT licensed · built with Next.js and Tailwind, the way Aurora and Bazzite build
-        theirs
+      <div className="border-t-2 border-line px-5 py-4 text-center font-mono text-[9px] uppercase tracking-[0.18em] text-fog/60 sm:px-6">
+        MIT licensed · Next.js + Tailwind, the way Aurora and Bazzite build theirs
       </div>
     </footer>
   );

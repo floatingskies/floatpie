@@ -28,14 +28,16 @@ export function Limits() {
       title="The honest limits"
       lede="A derivative that pretends to be everything is how a project stops being maintainable. These are the things Floatpie deliberately does not do."
     >
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid gap-4 md:grid-cols-2">
         {limits.map((limit) => (
-          <li key={limit.title} className="rounded-2xl border border-line bg-surface/40 p-6">
-            <div className="inline-flex rounded-xl border border-white/10 bg-white/5 p-2 text-floatpie-pink">
-              <CrossIcon />
+          <li key={limit.title} className="border-[3px] border-line bg-surface p-6 pixel-shadow">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex border-[3px] border-line bg-surface-2 p-2 text-floatpie-pink">
+                <CrossIcon />
+              </span>
+              <h3 className="text-sm text-white">{limit.title}</h3>
             </div>
-            <h3 className="mt-4 text-base font-semibold">{limit.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-fog">{limit.body}</p>
+            <p className="mt-4 text-base leading-relaxed text-fog">{limit.body}</p>
           </li>
         ))}
       </ul>

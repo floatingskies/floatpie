@@ -2,58 +2,90 @@
 @import "tw-animate-css";
 
 /*
-  Floatpie web theme.
+  Floatpie web theme: the site is drawn the way the desktop is.
 
-  The palette is Aurora's: a near-black sky, one strong aurora gradient, and the
-  glow around it. The shapes are Bazzite's: chunky rounded surfaces, a floating
-  pill for the header, colourful per-card accents and buttons that look like
-  something you press. Tailwind v4 tokens live here so the components only ever
-  name a colour once.
+  Hard borders, square corners, offset block shadows instead of blur, a pixel
+  grid behind the sections and a scanline wash over the screenshots. The type is
+  three pixel faces: Press Start 2P for titles, Silkscreen for labels, commands
+  and eyebrows, and VT323 for running text, because a 5px face in a paragraph is
+  a novelty and not a website. The palette is the mascot's six colours on a
+  near-black console shell.
 */
 @theme {
-  --color-ink: #05060d;
-  --color-surface: #0b0d18;
-  --color-surface-2: #12142a;
-  --color-line: #232741;
-  --color-fog: #9aa1c8;
+  --color-ink: #07070d;
+  --color-surface: #101019;
+  --color-surface-2: #191926;
+  --color-line: #34344e;
+  --color-edge: #030307;
+  --color-fog: #a7a7c6;
 
-  --color-floatpie-violet: #6d4aff;
-  --color-floatpie-cyan: #22d3ee;
-  --color-floatpie-pink: #f472b6;
-  --color-floatpie-amber: #fb923c;
-  --color-floatpie-green: #34d399;
-  --color-floatpie-blue: #38bdf8;
+  --color-floatpie-violet: #8a5cf6;
+  --color-floatpie-cyan: #45d9e6;
+  --color-floatpie-pink: #ff6fae;
+  --color-floatpie-amber: #ffb13d;
+  --color-floatpie-green: #5ce07d;
+  --color-floatpie-blue: #5aa9ff;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-vt323), ui-monospace, monospace;
+  --font-mono: var(--font-silkscreen), ui-monospace, monospace;
+  --font-display: var(--font-pressstart), ui-monospace, monospace;
+
+  --animate-blink: blink 1.6s steps(1, end) infinite;
+
+  @keyframes blink {
+    0%,
+    55% {
+      opacity: 1;
+    }
+    56%,
+    100% {
+      opacity: 0.2;
+    }
+  }
 }
 
-/* A starfield for the hero: three dot fields at different scales, so the
-   pattern does not read as a grid. Aurora's sky, without a wallpaper image. */
-@utility bg-stars {
+/* The block shadow every card and button sits on. */
+@utility pixel-shadow {
+  box-shadow: 6px 6px 0 0 var(--color-edge);
+}
+
+@utility pixel-shadow-sm {
+  box-shadow: 4px 4px 0 0 var(--color-edge);
+}
+
+/* A hard text shadow, the way a HUD draws a title over a background. */
+@utility text-pixel {
+  text-shadow: 3px 3px 0 var(--color-edge);
+}
+
+/* The CRT wash: two dark scanlines per 4px, over screenshots only. */
+@utility bg-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.22) 0px,
+    rgb(0 0 0 / 0.22) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+/* A 32px pixel grid at 2px per cell line. */
+@utility bg-pixel-grid {
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.55), transparent 60%),
-    radial-gradient(1px 1px at 72% 9%, rgb(255 255 255 / 0.4), transparent 60%),
-    radial-gradient(1.5px 1.5px at 38% 46%, rgb(255 255 255 / 0.5), transparent 60%),
-    radial-gradient(1px 1px at 88% 62%, rgb(255 255 255 / 0.35), transparent 60%),
-    radial-gradient(1px 1px at 22% 76%, rgb(255 255 255 / 0.45), transparent 60%),
-    radial-gradient(1.5px 1.5px at 58% 88%, rgb(255 255 255 / 0.4), transparent 60%);
-  background-size: 420px 420px;
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 2px, transparent 2px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 2px, transparent 2px);
+  background-size: 32px 32px;
 }
 
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
+/* Banded, not blended: five hard stops, like a pixel sunset. */
 @utility text-gradient {
   background-image: linear-gradient(
     100deg,
-    var(--color-floatpie-cyan),
-    var(--color-floatpie-violet) 45%,
-    var(--color-floatpie-pink)
+    var(--color-floatpie-cyan) 0 20%,
+    var(--color-floatpie-blue) 20% 40%,
+    var(--color-floatpie-violet) 40% 60%,
+    var(--color-floatpie-pink) 60% 80%,
+    var(--color-floatpie-amber) 80% 100%
   );
   background-clip: text;
   color: transparent;
@@ -71,8 +103,31 @@
 
   body {
     background-color: var(--color-ink);
-    color: #eef0ff;
+    color: #eae6ff;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+
+  /* Every image on the site is pixel art; never smooth it. */
+  img {
+    image-rendering: pixelated;
   }
 
   ::selection {
