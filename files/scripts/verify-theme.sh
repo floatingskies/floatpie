@@ -74,16 +74,38 @@ done
 grep -qx 'ColorScheme=Floatpie' /etc/xdg/kdeglobals || fail "kdeglobals does not lock the colour scheme"
 grep -qx 'Theme=Floatpie' /etc/xdg/kdeglobals || fail "kdeglobals does not lock the icon theme"
 grep -qx 'name=Floatpie' /etc/xdg/plasmarc || fail "plasmarc does not lock the Plasma style"
-grep -qx 'theme=Floatpie' /etc/xdg/kwinrc || fail "kwinrc does not lock the decoration"
+# Aurorae is reached through a prefix, not through the theme name. KWin only
+# treats the id as an SVG theme when it starts with __aurorae__svg__ (that is
+# what System Settings writes); a bare name is looked up as a QML decoration,
+# the lookup fails, and KWin paints its built-in decoration without an error
+# anyone would see. The image booted with rounded Breeze titlebars this way.
+grep -qx 'library=org.kde.kwin.aurorae' /etc/xdg/kwinrc || fail "kwinrc does not load Aurorae"
+grep -qx 'theme=__aurorae__svg__Floatpie' /etc/xdg/kwinrc || fail "kwinrc does not lock the Aurorae decoration"
 grep -qx 'cursorTheme=Floatpie-cursors' /etc/xdg/kcminputrc || fail "kcminputrc does not lock the cursor"
 
 # The light variant is a complete theme in its own right, and the ujust recipes
 # copy these files over the locked ones verbatim.
 grep -qx 'ColorScheme=FloatpieLight' /usr/share/floatpie/theme-lock-light/kdeglobals || fail "light lock has no colour scheme"
 grep -qx 'name=FloatpieLight' /usr/share/floatpie/theme-lock-light/plasmarc || fail "light lock has no Plasma style"
-grep -qx 'theme=FloatpieLight' /usr/share/floatpie/theme-lock-light/kwinrc || fail "light lock has no decoration"
+grep -qx 'theme=__aurorae__svg__FloatpieLight' /usr/share/floatpie/theme-lock-light/kwinrc || fail "light lock has no Aurorae decoration"
 grep -qx 'Theme=org.floatpie.pixel.light.desktop' /usr/share/floatpie/theme-lock-light/ksplashrc || fail "light lock has no splash"
 grep -qx 'ColorScheme=FloatpieLight' "$light_scheme" || fail "light colour scheme is not self-consistent"
+
+# Aurorae opens <dir>/<dir>rc and labels the entry from metadata.desktop. The
+# light copy used to name itself Floatpie, so the picker listed the dark theme
+# twice and the light variant was the second, identical, unusable entry.
+for name in Floatpie FloatpieLight; do
+    dir=/usr/share/aurorae/themes/$name
+    [[ -f "$dir/${name}rc" ]] || fail "$name has no ${name}rc"
+    grep -qx "X-KDE-PluginInfo-Name=$name" "$dir/metadata.desktop" || fail "$name metadata.desktop names another plugin"
+done
+grep -qx 'Name=Floatpie Light' /usr/share/aurorae/themes/FloatpieLight/metadata.desktop || fail "light decoration is labelled as the dark one"
+
+# The look-and-feel packages write the same key when a user applies the global
+# theme, so the prefix has to be here too or applying the theme puts the bare
+# name back into kwinrc.
+grep -qx 'theme=__aurorae__svg__Floatpie' "$lookfeel/contents/defaults" || fail "dark look-and-feel does not apply the Aurorae decoration"
+grep -qx 'theme=__aurorae__svg__FloatpieLight' "$light_lookfeel/contents/defaults" || fail "light look-and-feel does not apply the Aurorae decoration"
 
 # Icon theme coverage: the curated names have to exist, and the theme has to
 # inherit Pixora, or the desktop quietly turns back into Breeze icons.

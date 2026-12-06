@@ -5,10 +5,10 @@
         "Name": "Floatpie"
       }
     ],
-    "Description": "Floatpie pixel window decoration",
+    "Description": "Floatpie light pixel window decoration",
     "Id": "FloatpieLight",
     "License": "MIT",
-    "Name": "Floatpie",
+    "Name": "Floatpie Light",
     "Version": "1.0"
   }
 }

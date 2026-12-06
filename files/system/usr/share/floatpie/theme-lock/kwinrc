@@ -8,5 +8,5 @@ AllowTearing=true
 
 [org.kde.kdecoration2][$i]
 library=org.kde.kwin.aurorae
-theme=Floatpie
+theme=__aurorae__svg__Floatpie
 borderSize=Normal

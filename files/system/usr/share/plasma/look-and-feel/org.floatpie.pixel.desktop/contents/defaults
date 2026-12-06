@@ -22,7 +22,7 @@ cursorTheme=Floatpie-cursors
 
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
-theme=Floatpie
+theme=__aurorae__svg__Floatpie
 
 [ksplashrc][KSplash]
 Theme=org.floatpie.pixel.desktop
